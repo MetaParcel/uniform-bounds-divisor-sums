@@ -1,0 +1,23 @@
+{
+  "identifier": "uniform-divisor-sums-v1.0.0-rc.2",
+  "title": "Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers",
+  "version": "1.0.0-rc.2",
+  "planned_tag": null,
+  "repository_url": null,
+  "github_release_url": null,
+  "commit": null,
+  "hexagon_identifier": null,
+  "zenodo_doi": null,
+  "publication_date": null,
+  "status": "private_manuscript_approved",
+  "publication_authorization": false,
+  "creator": {
+    "name": "Espinoza, Edgar",
+    "orcid": "0009-0003-9145-9019"
+  },
+  "manuscript_sha256": "51faf0f6dbe3c27464d1d7738cf828b95cc8154909b191983d5e37c70e87c80a",
+  "proposed_license_noncode": "CC-BY-4.0",
+  "software_license": null,
+  "license_authority_verified": false,
+  "contributor_confirmed": true
+}

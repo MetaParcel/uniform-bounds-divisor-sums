@@ -1,0 +1,45 @@
+{
+  "title": "Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers",
+  "abstract": "Write I(N) = σ(N)/N. For distinct coprime positive integers A, B supported on a fixed finite set S of primes, let m be the greatest common divisor of the absolute prime valuations of A/B. We prove max{I(|A−B|), I(A+B)} ≪_S m/φ(m). The order is sharp along a sequence. In particular, I(2ⁿ−3) is bounded for n ≥ 2, strengthening the bound asked for by Erdős. The proof combines a uniform count of splitting primes with a sieve whose lower cutoff varies with m/φ(m). We use the zero-free theorem reported by Cureton and Thorner and the effective Chebotarev theorem of Frei, Sofos and Widmer. We also characterize bounded fixed shifts, determine the joint order of the two signs under independent bounds on prime support and content, and give an odd progression on which I(2ⁿ−3) > 1.620468979990899425.",
+  "subject": "math.NT",
+  "msc2020": [
+    "11N56",
+    "11A25",
+    "11N36",
+    "11R45",
+    "11T06"
+  ],
+  "keywords": [
+    "number theory",
+    "reciprocal divisor sums",
+    "multiplicative orders",
+    "Kummer extensions",
+    "sieve methods",
+    "fixed prime support",
+    "Erdős problems"
+  ],
+  "contributors": [
+    {
+      "name": "Edgar Espinoza",
+      "orcid": "0009-0003-9145-9019",
+      "role": "Research direction and coordination"
+    }
+  ],
+  "text_origin": "Primarily AI-generated",
+  "human_understanding": "Objectives, methodology, significance and conclusions. AI relied on for proof details and verification.",
+  "ai_tools_confirmed": [
+    "OpenAI ChatGPT"
+  ],
+  "provenance": "Primarily AI-generated research and text. Project records credit Edgar Espinoza with research direction and coordination. Edgar Espinoza reports Claude and Fable under Anthropic and Astra and ChatGPT under OpenAI. Exact runtime identities remain unverified. OpenAI ChatGPT prepared this edition. AI roles performed extraction, review and adjudication. No independent human mathematical verification or formal certification of this manuscript. No claim of global priority.",
+  "source": "HEXAGON_SOURCE.zip",
+  "main_file": "P37_HEXAGON_MANUSCRIPT_V2.tex",
+  "comments": "Supporting tables, scripts and verification results accompany version 1.0.0-rc.2. This work uses the all-field zero-free theorem reported by Cureton and Thorner. Priority remains unresolved.",
+  "ai_tools_reported_upstream": [
+    "Claude",
+    "Fable",
+    "Astra"
+  ],
+  "submission_authorized": false,
+  "license": null,
+  "contributor_confirmed": true
+}

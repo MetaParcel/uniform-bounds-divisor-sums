@@ -1,0 +1,14 @@
+{
+  "integer_scale": 1000000000000000000,
+  "progression_floors": [
+    1609626904348732946,
+    1620468979990899425
+  ],
+  "additional_count_after_first_range": 1188631747,
+  "additional_score": 6713185458606699,
+  "small_signed_inputs": 2518,
+  "arithmetic_only_given_external_enumerations": [
+    1623396777387435500,
+    1623530714629231390
+  ]
+}

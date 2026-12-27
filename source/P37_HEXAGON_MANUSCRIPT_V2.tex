@@ -1,0 +1,1299 @@
+% pdfLaTeX, BibTeX, pdfLaTeX twice. The companion .bib is the only project input.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=8.93in,top=1.04in,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{titlesec,fancyhdr}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{096961}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers},
+ pdfauthor={Edgar Espinoza},pdfsubject={Number theory, reciprocal divisors and prime splitting}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{Uniform bounds for divisor sums}}
+\fancyhead[R]{\footnotesize\color{ink}Edgar Espinoza}
+\fancyfoot[L]{\footnotesize\color{teal}Number theory \enspace$\cdot$\enspace Version 1.0.0-rc.2}
+\fancyfoot[R]{\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection.}{.55em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\Li}{\operatorname{Li}}\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\ph}{\varphi}
+\newcommand{\vl}{\nu}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Ip}{I_+}\newcommand{\Imi}{I_-}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}\newcommand{\bigO}{O}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.065}
+\clubpenalty=6000 \widowpenalty=6000
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\noindent{\color{teal}\small\textsc{Number theory}\hfill 27 December 2026}
+\par\vspace{9pt}\hrule height .5pt\vspace{14pt}
+\noindent{\LARGE\bfseries\color{ink} Uniform Bounds for Divisor Sums of\\[4pt]
+Differences of Powers and Fixed-Support Integers\par}
+\vspace{10pt}
+\noindent\href{https://orcid.org/0009-0003-9145-9019}{\large Edgar Espinoza}
+\quad{\small Research direction and coordination \enspace$\cdot$\enspace ORCID 0009-0003-9145-9019}
+\par\vspace{13pt}
+\noindent\textbf{Abstract.}
+Write \(I(N)=\sigma(N)/N\). For distinct coprime positive integers \(A,B\)
+supported on a fixed finite set \(S\) of primes, let \(m\) be the greatest
+common divisor of the absolute prime valuations of \(A/B\). We prove
+\[
+ \max\{I(|A-B|),I(A+B)\}\ll_S m/\ph(m).
+\]
+The order is sharp along a sequence. In particular, \(I(2^n-3)\) is bounded
+for \(n\ge2\), strengthening the bound asked for by Erd\H{o}s. The proof
+combines a uniform count of splitting primes with a sieve whose lower
+cutoff varies with \(m/\ph(m)\). We use the zero-free theorem reported by
+Cureton and Thorner and the effective Chebotarev theorem of Frei, Sofos
+and Widmer. We also characterize bounded fixed shifts, determine the
+joint order of the two signs under independent bounds on prime support
+and content, and give an odd progression on which \(I(2^n-3)>1.620468979990899425\).
+
+\medskip\noindent{\small\textbf{2020 Mathematics Subject Classification.}
+Primary 11N56. Secondary 11A25, 11N36, 11R45, 11T06.\\
+\textbf{Keywords.} Divisor sums, multiplicative orders, Kummer extensions, sieve methods.}
+\par\medskip
+\noindent{\small\color{ink}\textbf{Verification.} Primarily AI-generated research and text.
+The proofs underwent adversarial AI review and mathematical adjudication.
+There has been no independent human mathematical verification. See
+Section~\ref{sec:credit} for the contribution record and external inputs.}
+
+\section{Introduction}
+In the last paragraph of p.~47 of his 1971 paper \cite{Erdos},
+Erd\H{o}s asks whether the sum of reciprocal divisors of \(2^n-3\) is
+eventually bounded by a constant times \(\log\log n\). He had obtained
+this order for \(a^n-1\) with fixed integer \(a>1\). The translation
+changes a useful local condition. A prime \(q\mid 2^n-1\) has
+\(\ord_q(2)\mid n\), whereas \(5\mid 2^3-3\) and \(4\nmid3\).
+The shifted congruence can instead be tested using the prime factors of
+\(q-1\). A single exponent fixes the residues for all these tests.
+
+The distinction can already be seen in \(2^a-3^b\). With \((a,b)=1\)
+the reciprocal divisor sum stays bounded, uniformly even as both
+exponents vary. Allowing a large common exponent gives room for a
+different phenomenon. Many primes can occur together because a single
+multiple of their orders can be chosen. Our parameter measures precisely
+the common powers visible in the rational quotient of the two inputs.
+
+\subsection{Comparison with interval estimates}
+Everest and Shparlinski \cite[Theorem 1, (1.11)]{ES} give a relevant
+earlier statement on generalised exponential polynomials. Over \(\Q\)
+the sequence \(E(h)=2^h-3\cdot1^h\) has coprime coefficients, distinct
+bases with non-torsion quotient, minimal order two and no zero. Their
+ideal norm becomes the positive integer modulus. With \(F(h)=I(2^h-3)\)
+for \(h\ge2\), the printed all-divisor estimate specializes, on intervals
+away from the first term, to
+\[
+ \sum_{N<h\le N+H}F(h)=c_EH+
+ O_E\left(\log\log N+H\frac{\log\log H}{\log H}\right).
+\]
+Taken uniformly as printed, it implies the bound asked for by Erd\H{o}s.
+Take \(H=\lceil\log\log n\rceil\), \(N=n-H\), and retain the last
+positive term. Even if one takes the range \(H/\log\log N\to\infty\)
+alone, a contrary subsequence with \(F(n)/\log\log n\to\infty\)
+would permit \(H=\lceil\sqrt{F(n)\log\log n}\rceil=o(F(n))\).
+Here \(F(n)=O(n)\) follows from the harmonic sum. This also contradicts
+the estimate.
+
+There is a specific difficulty in reconstructing the argument on
+p.~42. For the product of the \(H\) terms, its logarithmic size
+\(O(H(N+H))\) in (1.6) gives an allowance
+\(O(\log(H(N+H)))\). This step alone does not recover the displayed
+\(\log\log N\) dependence. We leave that inference open and make no
+claim that the printed theorem is false. Our proof is independent of
+that interval estimate. No global priority claim is intended.
+
+\section{Main theorems}
+All logarithms are natural. For \(N\ge1\) set
+\(I(N)=\sum_{d\mid N}d^{-1}\), with positive divisors, so \(I(1)=1\).
+Let \(S\ne\varnothing\) be a finite set of rational primes. A positive
+integer supported on \(S\) may equal \(1\). For distinct coprime
+positive inputs supported on \(S\) define
+\begin{equation}\label{eq:m}
+ v_p=\vl_p(A)-\vl_p(B),\qquad
+ m=\gcd_{p\in S}|v_p|,\qquad M=m/\ph(m).
+\end{equation}
+Zero entries do not affect this gcd. At least one entry is nonzero,
+and \(\ph(1)=1\). Write \(A=a^m,B=b^m,g=a/b\). Then \(g\) is
+primitive, meaning that its valuation vector has gcd one.
+Unique factorisation shows that \(m\) is the largest integer \(j\)
+for which \(A/B\) is a rational \(j\)-th power. Put
+\(\Imi=I(|A-B|)\) and \(\Ip=I(A+B)\).
+The excluded coprime equality \(A=B=1\) gives a zero difference and
+undefined content, although \(I(2)=3/2\).
+
+\begin{thm}[Fixed support]\label{th:main}
+Uniformly in these inputs,
+\(\max(\Imi,\Ip)\ll_S M\).
+The order cannot be replaced by \(o(M)\) in general.
+The upper bound holds with constant depending on \(S,\delta\) if
+one assumes only the prime-level zero-free regions in
+Section~\ref{sec:external}.
+\end{thm}
+
+\begin{thm}[Fixed shifts]\label{th:dich}
+Fix integers \(\beta\ge2\), \(c\ne0\). Then
+\[
+ \sup_{\substack{n\ge1\\\beta^n\ne c}}I(|\beta^n-c|)<\infty
+ \quad\Longleftrightarrow\quad
+ \beta,\ |c|\ \text{are multiplicatively independent}.
+\]
+In the independent case the reciprocal sum of prime divisors exceeding
+\(y\ge2\) is \(O_{\beta,c}(1/\log y)\), uniformly in \(n\).
+\end{thm}
+
+The uniformity in the first theorem concerns a fixed set of primes.
+A more precise form allows the primes themselves to vary. Define
+\[
+ H=\log\rad(AB),\qquad L=\log(e+R),\qquad Q=\max(1,U/L),
+\]
+where \(\rad\) denotes the product of distinct prime factors.
+For \(R\ge\log3\), \(U\ge1\), let \(\mathcal B_{u,v}(R,U)\) be the
+supremum of \(\Ip^u\Imi^v\) over a \emph{single} distinct coprime
+positive pair subject to \(H\le R,M\le U\), with no height restriction.
+
+\begin{thm}[Joint order]\label{th:joint}
+For fixed real \(u,v\ge0\) one has
+\[
+ \mathcal B_{u,v}(R,U)\asymp_{u,v}
+ \begin{cases}
+ (LQ)^v,&u\le v,\\
+ \max\{L^uQ^{(u+v)/3},\
+ L^{(u+v)/2}Q^{u/3+7v/12},\
+ (LQ)^v\},&u>v .
+ \end{cases}
+\]
+In particular the largest sum index has order
+\(L^{2/3}\max(L,U)^{1/3}\).
+\end{thm}
+
+The middle term reflects the square class of \(2\). At \(u=11/10\),
+\(v=1\), \(Q=L^{1/2}\) the three powers of \(L\) are \(1.45,1.525,1.5\),
+respectively. In particular an estimate obtained by maximizing the two
+signs separately would miss a genuine constraint.
+
+\section{Preliminaries}
+For any selection of prime divisors of \(N\),
+\begin{equation}\label{eq:euler}
+ \prod_{q\ \mathrm{selected}}(1+1/q)\le I(N)
+ \le\prod_{q\mid N}(1-1/q)^{-1},\qquad
+ \log I(N)=\sum_{q\mid N}1/q+O(1).
+\end{equation}
+Indeed the local factor at \(q^j\) is
+\(1+q^{-1}+\cdots+q^{-j}\), with logarithm \(1/q+O(q^{-2})\)
+for \(j\ge1\). We also have \(I(cd)\le I(c)I(d)\), by multiplying
+the two local geometric sums, with equality for coprime factors.
+
+For \(q\nmid 2AB\), let \(o_q=\ord_q(g)\) and \(t=\vl_2(m)\).
+The odd part of \(o_q\) must divide \(m\) for either sign.
+Subject to that condition the exact criteria are
+\begin{equation}\label{eq:order}
+ q\mid A-B\ \Longleftrightarrow\ \vl_2(o_q)\le t,\qquad
+ q\mid A+B\ \Longleftrightarrow\ \vl_2(o_q)=t+1.
+\end{equation}
+They follow from the order of \(g^m\) and the uniqueness of the element
+of order two. No odd prime divides both values. Primes of \(AB\)
+divide neither. The single prime 2 costs \(O(1)\) in each logarithm.
+
+A necessary test may be far from sufficient. For instance, for
+\(q=13,n=10\), \(3\cdot2^{-n}\equiv-1\pmod q\) is both a square
+and a cube, yet \(q\nmid 2^n-3\). An additional restriction comes
+from simultaneous parity. For \(q\mid 2^a-3^b,\ q>3\) one has
+\(\leg2q^a=\leg3q^b\). At 5 both symbols are negative, and at 7
+only the second is negative. Both primes dividing the difference
+would force \(a,b\) even.
+
+\section{External analytic inputs}\label{sec:external}
+Write \(Z_\delta(K)\) for nonvanishing of the Dedekind zeta function
+of \(K\) on \(\Re s>1-\delta,\ s\ne1\), at all heights, where
+\(0<\delta\le1/2\). We use the following two separate results.
+
+\begin{itemize}
+\item Cureton and Thorner \cite[v2, Theorem 1.1]{CT} report
+\(Z_{1/32}(K)\) for every number field \(K\). The boundary is open.
+Their report credits AxiomProver with the proofs and Lean formalisation
+\cite{Axiom}. We import the stated theorem as an external result.
+\item For a finite Galois extension \(K/\Q\), degree \(D\),
+absolute discriminant \(\Delta_K\), and conjugacy-stable set
+\(C\subseteq G=\Gal(K/\Q)\), the count of unramified primes \(q\le x\)
+with Frobenius in \(C\), under \(Z_\delta(K)\), satisfies
+\begin{equation}\label{eq:fsw}
+ \left|\pi_C(x)-\frac{|C|}{D}\Li(x)\right|
+ \ll \frac{|C|}{D}x^{1-\delta}
+ \left(\delta^{-1}\log\Delta_K+D\log x\right),\quad x>2 .
+\end{equation}
+This is Frei, Sofos and Widmer \cite[v2, Theorem 1.1]{FSW}, summed
+over disjoint classes. The implied constant is absolute and effective.
+The density factor multiplies the entire error. We use their theorem
+with the width from \cite{CT} directly.
+\end{itemize}
+
+Thus the unqualified results below are deductions from stated external
+theorems. The argument uses no critical-line theorem. If the first
+input is withheld, each use of \eqref{eq:fsw} requires its stated
+zero-free hypothesis. For Theorem~\ref{th:main} alone it suffices to
+have \(Z_\delta\) with a common \(\delta\) for
+\begin{equation}\label{eq:prime}
+ K_{\ell,w}=\Q\left(\zeta_\ell,
+ \left(\prod_{p\in S}p^{w_p}\right)^{1/\ell}\right),\quad
+ \ell\notin S\cup\{2\}\ \text{prime},\quad
+ 0\le w_p<\ell,\quad w\ne0 .
+\end{equation}
+Here \(\zeta_j\) denotes a primitive \(j\)-th root of unity.
+We never infer a zero-free region for composite levels from
+\eqref{eq:prime}. The other analytic estimates we use are the prime
+number theorem, Mertens' estimates \cite{MV} and the Brun--Titchmarsh
+inequality \cite{BT} in the form
+\(\pi(x;d,a)\le2x/(\ph(d)\log(x/d))\) for \(x>d\), \((a,d)=1\).
+
+\section{Uniform counts for prime divisors}\label{sec:count}
+\subsection{Degrees, ramification and the power test}
+For primitive \(g>0\) as above and \(d\mid D'\), set
+\(K=\Q(\zeta_{D'},g^{1/d})\), using the positive real root \(z\).
+Its relative degree over the cyclotomic field is \(d\), except that it
+is \(d/2\) when \(d\) is even and \(\sqrt g\) belongs to that field.
+Indeed the relative group acts through translations
+\(z\mapsto\zeta_d^i z\). Its size is the least positive \(j\) with
+\(z^j\) in the base field. Such a real element generates a Galois
+subfield over \(\Q\), since the cyclotomic group is abelian. All
+conjugates are real roots of \(X^d-g^j\), hence its square is rational.
+Primitivity gives \(d\mid2j\), proving the assertion. By the quadratic
+conductor criterion \cite{Wash}, membership of \(\sqrt g\) is equivalent
+to divisibility of \(D'\) by the absolute fundamental discriminant of its
+quadratic field.
+
+Only primes dividing \(AB D'\) can ramify, by the polynomial
+discriminants away from these primes. For a Galois number field of
+degree \(D\), Serre's bound \cite[Proposition 6]{Serre} gives
+\begin{equation}\label{eq:disc}
+ \frac{\log\Delta_K}{D}\le
+ (1-D^{-1})\sum_{p\ {\rm ramified}}\log p+\log D
+ \le H+3\log D'.
+\end{equation}
+The last inequality is for the fields just constructed and uses
+\(D\le (D')^2\). In particular the exponents of \(a,b\) have disappeared.
+At a prime \(q\nmid AB D'\), splitting completely requires and suffices
+that \(q\equiv1\bmod D'\) and \(g\) be a \(d\)-th power modulo \(q\).
+Indeed the conjugate roots are then all present and distinct after
+reduction.
+
+\subsection{An upper sieve}
+We give the weights explicitly to keep track of uniformity in the
+set of prime levels. Take a finite family of bad conditions indexed by
+primes. Suppose the number satisfying all conditions over \(p\mid d\)
+is \(X_0 f(d)+r_d\) for squarefree products of these primes, where
+\(f\) is multiplicative and \(0<f(p)<1\). Include \(d=1\). Set
+\[
+ h(p)=\frac{f(p)}{1-f(p)},\quad
+ G(D_0)=\sum_{d\le D_0}^{*} h(d),
+\]
+where the star here and below restricts to these squarefree products
+and \(h\) is multiplicative. The number avoiding all the conditions is at most
+\begin{equation}\label{eq:sieve}
+ X_0/G(D_0)+\sum_{r,s\le D_0}^{*}|r_{[r,s]}|,
+\end{equation}
+where \([r,s]\) is the least common multiple. To see this, put
+\(y_d=\mu(d)h(d)/G(D_0)\) for \(d\le D_0\) and zero otherwise,
+where \(\mu\) is the M\"obius function. Define
+\(f(r)\lambda_r=\sum_{r\mid d}^{*}\mu(d/r)y_d\).
+Then \(\lambda_1=1\) and \(|\lambda_r|\le1\). In fact the numerator
+of \(G(D_0)|\lambda_r|\) is
+\[
+ \prod_{p\mid r}(1+h(p))\sum_{\substack{b\le D_0/r\\(b,r)=1}}^*h(b)
+ \le G(D_0)
+\]
+by adjoining all divisors of \(r\). For each object square the sum of
+\(\lambda_r\) over the products of its bad primes. This majorizes the
+avoidance indicator. Inversion gives \(\sum_{d\mid r}^{*}f(r)\lambda_r=y_d\)
+where the summation variable is \(r\). Expanding
+\(1/f((r,s))=\sum_{d\mid(r,s)}1/h(d)\) yields main coefficient
+\(\sum_d^*y_d^2/h(d)=1/G(D_0)\), as asserted.
+
+\begin{lem}\label{le:avoid}
+For any subset \(\mathcal P\) of the primes in \([5,x^{1/4}]\), the number
+of primes \(q\in(x,2x]\) with \(q\not\equiv1\bmod p\) for all
+\(p\in\mathcal P\) is
+\[
+ \ll\frac{x}{\log x}\prod_{p\in\mathcal P}
+ \left(1-\frac1{p-1}\right)
+\]
+with an absolute constant, for \(x\ge 3\).
+\end{lem}
+\begin{proof}
+Sift integers on this interval through \(z_0=x^{1/100}\), excluding
+zero at every prime and also one at the selected primes. With
+\(\rho(p)=1+\ind_{p\in\mathcal P}\), CRT gives \(f(p)=\rho(p)/p\)
+and error \(O(\rho(d))\) with \(\rho\) extended multiplicatively.
+Take \(D_0=x^{1/8}\). Each lcm has at most \(3^{\omega(d)}\)
+representations, where \(\omega\) counts distinct prime factors.
+The total error is \(O(D_0^2(1+\log D_0^2)^5)\) by the sixfold
+divisor function, summing five of its variables harmonically.
+
+Normalizing the full product \(\prod(1+h(p))\) makes the summands
+probabilities of products of independently selected primes with
+inclusion probability \(f(p)\). The expected logarithm is at most
+\(2\log z_0+O(1)\) by Mertens. Markov's inequality retains a fixed
+positive fraction up to \(D_0\). The inverse product equals the Mertens
+product times the additional factors displayed in the lemma, up to
+\(z_0\). Restoring selected primes up to \(x^{1/4}\) costs a bounded
+factor by Mertens. Even the smallest resulting main bound has order at
+least \(x/\log^2x\), absorbing the error for large \(x\).
+\end{proof}
+
+\subsection{A count for the union of the two signs}
+Let \(H_{A,B}(x)\) count distinct primes in \((x,2x]\) dividing
+\((A-B)(A+B)\). We first use the full strip theorem, which yields
+a strong estimate even for moving supports.
+
+\begin{prop}\label{pr:union}
+If \(x\ge(e+H)^{2048}\), then with an absolute implied constant
+\[
+ H_{A,B}(x)\ll M x/\log^2x+x^{1-1/64}.
+\]
+Consequently the reciprocal sum for the union above
+\(\exp(2048(M+\log(e+H)))\) is \(O(1)\).
+\end{prop}
+\begin{proof}
+Take \(D_0=x^{1/640}\). Among primes \(q\in(x,2x]\) excluding those
+of \(2AB\), introduce one bad condition for each odd prime
+\(\ell\le D_0,\ \ell\nmid m\). It is that \(q\equiv1\bmod\ell\)
+and \(g\) is not an \(\ell\)-th power modulo \(q\).
+Neither sign can meet this condition by \eqref{eq:order}.
+For a squarefree product \(d\le D_0^2\) the intersection indicator equals
+\[
+ \sum_{j\mid d}\mu(j)
+ \ind_{\{q\ \mathrm{splits\ completely\ in}\ \Q(\zeta_d,g^{1/j})\}} .
+\]
+Indeed for \(d\mid q-1\) the simultaneous power tests for the primes
+of \(j\) are equivalent to the \(j\)-th power test. The degree is
+\(j\ph(d)\), hence the density is
+\(\sum_{j\mid d}\mu(j)/(j\ph(d))=1/d\).
+By \eqref{eq:fsw} and \eqref{eq:disc} the remainder is
+\(O(2^{\omega(d)}x^{1-1/32}(H+\log x))\), including deletion of
+\(O(1+H)\) primes. The total in \eqref{eq:sieve} is
+\(O(D_0^4x^{1-1/32}(H+\log x))=O(x^{1-1/64})\).
+
+For \(P=2m\), grouping by radical gives
+\[
+ G(D_0)=\sum_{d\le D_0}^{*}\frac1{\ph(d)}
+ \ge \sum_{\substack{j\le D_0\\(j,P)=1}}\frac1j
+ \ge\frac{\ph(P)}P\sum_{j\le D_0}\frac1j
+ \ge\frac{\log D_0}{2M}.
+\]
+The first inequality sums all powers of each prime in the radical.
+For the second, separate the \(P\)-supported part of each integer and
+extend that part to infinity. Applying the sieve with
+\(X_0=\Li(2x)-\Li(x)\) proves the count. Divide by \(x\) and sum over
+successive doubled intervals. The resulting tail above \(Y\ge(e+H)^{2048}\)
+is \(O(M/\log Y+Y^{-1/64})\).
+\end{proof}
+
+\section{Proof of the fixed-support estimate}\label{sec:mainproof}
+Proposition~\ref{pr:union} and Mertens already give the result with the
+all-field input. We prove the more economical implication in
+Theorem~\ref{th:main}. Put \(T=\log x\ge\max(T_0,M)\), with \(T_0\)
+large enough in terms of \(S,\delta\). Use the levels
+\[
+ z=\max(5,T/M)<\ell\le Z=x^{\delta/2},
+ \qquad \ell\notin S,\quad \ell\nmid m .
+\]
+For \(q\notin S\) counted by \(H_{A,B}(x)\), if \(\ell\mid q-1\)
+at a retained level, write \(A/B=g_w u^\ell\), with
+\(w_p\equiv v_p\bmod\ell\) in \([0,\ell-1]\) and
+\(g_w=\prod p^{w_p}\). This vector is nonzero. The rational \(u\) is
+a \(q\)-unit and \(g_w\equiv(\pm u^{-1})^\ell\bmod q\) since \(\ell\)
+is odd. Thus \(q\) splits completely in \eqref{eq:prime}. A nonzero
+valuation modulo \(\ell\) supplies degree \(\ell\) over the cyclotomic
+field, since its ramification index there is one. The full degree is
+\(\ell(\ell-1)\) and the log root discriminant is
+\(O_S(1+\log\ell)\) by \eqref{eq:disc}.
+
+Only one vector is used per level for a given pair. Applying
+\eqref{eq:fsw} with the identity class and summing costs
+\[
+ \ll_{S,\delta}\frac{x}{T}\sum_{j>z}\frac1{j(j-1)}
+      +x^{1-\delta/2}T
+ \ll_{S,\delta}\frac{xM}{T^2}.
+\]
+All remaining primes avoid \(1\) at every retained level, so
+Lemma~\ref{le:avoid} applies. Mertens gives a factor
+\(\ll\log z/\log Z\) before removing levels. Omitting prime divisors of
+\(m\) costs \(O(M)\), since for odd \(p\)
+\[
+ \left(1-\frac1{p-1}\right)^{-1}\bigg/\frac{p}{p-1}
+ =1+\frac1{p(p-2)} .
+\]
+Omissions in \(S\) cost \(O_S(1)\) as a factor. Consequently
+\begin{equation}\label{eq:window}
+ H_{A,B}(x)\ll_{S,\delta}\frac{xM}{T^2}
+ \big(1+\log(T/M)\big).
+\end{equation}
+The right side divided by \(x\) has a decreasing majorant, up to the
+constant, whose integral in \(T\) from \(M\) to infinity equals 2.
+Its initial value is \(1/M\). Summing with mesh \(\log2\) bounds the
+reciprocal mass above \(\exp(\max(T_0,M))\) independently of \(M\).
+Below this threshold Mertens gives \(\log M+O_{S,\delta}(1)\).
+Equation~\eqref{eq:euler} proves the upper bound. Choosing \(z\) of
+order \(T\) independently of \(M\) would lose the cancellation of the
+logarithm at the starting point.
+
+\section{The shifted powers of two}
+\begin{cor}\label{co:erdos}
+For \(n\ge2\) let \(F(n)=I(2^n-3)\). Then
+\(\sup_{n\ge2}F(n)<\infty\), so \(F(n)=o(\log\log n)\).
+Both \(I(|2^a-3^b|)\) and \(I(2^a+3^b)\) are uniformly bounded for
+all coprime positive exponents \(a,b\). The same holds for
+\(I(2^a3^b\pm1)\) in this range.
+\end{cor}
+\begin{proof}
+The three vectors are \((n,-1),(a,-b),(a,b)\) on \(S=\{2,3\}\).
+Each has gcd one. The first row has \(2^2-3=1\). The little-oh assertion
+follows since \(\log\log n\to\infty\).
+\end{proof}
+
+The earlier estimate for this problem was
+\(F(n)\ll_\epsilon(\log\log n)^{e^{-\gamma}+\epsilon}\)
+for every fixed \(\epsilon>0\) and all sufficiently large \(n\),
+where \(\gamma\) is Euler's constant. Choosing
+\(0<\epsilon<1-e^{-\gamma}\) already answers the 1971 question.
+The bounded result removes all growth with \(n\). Appendix~\ref{ap:tests}
+gives a deduction of the earlier order from prime tests, with a parity refinement,
+and explains why testing only small prime levels loses information.
+
+\section{Sharpness and the support restriction}\label{sec:sharp}
+For \(k\ge2\) let \(m_k=\lcm(1,\dots,k)\). For
+\(A=2^{m_k}\), \(B=1\), Fermat's theorem gives
+\[
+ I(A-1)\ge\prod_{\substack{3\le p\le k+1\\p\ {\rm prime}}}(1+1/p)
+ \gg\log k\asymp m_k/\ph(m_k).
+\]
+Indeed \(p-1\mid m_k\) for these odd primes, and the prime support of
+\(m_k\) is exactly the primes through \(k\). Mertens gives the comparisons
+since \(\prod_p(1-p^{-2})>0\). The prime 2 cannot enter the lower product.
+This proves the sharpness assertion in Theorem~\ref{th:main}.
+
+Even \(m=1\) and support of cardinality one do not suffice if the
+prime may vary. By Dirichlet's theorem choose a prime congruent to
+\(1\) modulo the product of the primes through \(k\), and pair it
+with \(1\). The same lower product diverges. More quantitatively,
+for fixed \(\beta\ge2\) put \(P_k=\prod_{p\le k,\ p\nmid\beta}p\)
+and \(c=\beta+P_k\). For \(k\) larger than every prime of \(\beta\),
+\((\beta,c)=1\) and \(c>1\), guaranteeing independence.
+Taking \(n\equiv1\bmod\ph(P_k)\) forces every prime of \(P_k\).
+For \(k=\lfloor(\log X)/2\rfloor\) the prime number theorem gives \(c\le X\)
+eventually. Hence
+\[
+ \sup_{\substack{0<|c|\le X\\\beta,|c|\ {\rm independent}}}
+ \limsup_{n\to\infty} I(|\beta^n-c|)\gg_\beta\log\log X .
+\]
+
+\section{Proof of the fixed-shift dichotomy}
+\subsection{Independent inputs}
+Let \(b_p=\vl_p(\beta)\) and \(c_p=\vl_p(|c|)\). Independence gives
+a nonzero minor \(\Delta=b_pc_r-b_rc_p\). Apart from an equality
+of magnitudes, which independence excludes, the gcd of the coordinates
+\(nb_p-c_p\) divides \(\Delta\). On cancelling
+\(d=(\beta^n,|c|)\mid |c|\), these coordinates remain unchanged.
+Theorem~\ref{th:main} and \(I(dN)\le I(d)I(N)\) give boundedness for
+either sign of \(c\). Proposition~\ref{pr:union}, with fixed support
+and bounded \(M\), gives a count \(O_{\beta,c}(x/\log^2 x)\)
+for sufficiently large \(x\). The primes of \(d\) contribute only a
+fixed finite set. Dyadic summation gives the asserted tail, enlarging
+the constant for bounded \(y\).
+
+\subsection{Dependent inputs}
+Dependence of the two nonnegative integral valuation columns gives
+\(\beta=\gamma_0^v,\ c=\varepsilon\gamma_0^u\), where
+\(\gamma_0\ge2\) is an integer that is no proper power,
+\(v\ge1,\ u\ge0,\ \varepsilon=\pm1\). Indeed divide the first
+column by the gcd of its entries. Any rational multiple of this
+primitive vector with integral coordinates has integral multiplier.
+This covers \(|c|=1\). Set \(v'=v/2^{\vl_2(v)}\) and
+\(h=\min(\vl_2(u),\vl_2(v))\), with \(\vl_2(0)=\infty\).
+For odd primes \(p\nmid\gamma_0 v\) write \(o_p=\ord_p(\gamma_0)\).
+Use the population
+\[
+ \mathcal P_+=\{p:(o_p,v)=1\}\quad(\varepsilon=1),\qquad
+ \mathcal P_-=\{p:\vl_2(o_p)=h+1,\ (o_p,v')=1\}\quad(\varepsilon=-1).
+\]
+
+For \(j\ge1\) count primes \(p\le x,\ p\nmid\gamma_0\) with
+\(j\mid o_p\) by \(N_j(x)\), extending the order notation to all
+such primes. Write \(D(1)=1\), since \(N_1(x)=\pi(x)+O_{\gamma_0}(1)\).
+For each fixed \(j>1\), Wiertelak \cite[Theorem 2, (3.6)]{Wi} gives
+\[
+ \frac{N_j(x)}{\pi(x)}=D(j)+O_{\gamma_0,j}\left(
+ \frac{(\log\log x)^{\omega(j)+3}}{\log^2 x}\right),
+\]
+where \(\omega(j)\) counts distinct prime factors. His base is
+\(\gamma_0\) and his size conditions hold eventually for our finite
+list of moduli. Moree \cite[Theorem 1]{Mo} attributes to Wiertelak
+an error \(O_{\gamma_0,j}(x(\log\log x)^{\omega(j)+1}/\log^3 x)\)
+about \(D(j)\Li(x)\). Changing the normalization alone does not
+give that saving. We use only the displayed estimate.
+
+Removing primes dividing \(2v\) costs \(O_v(1)\) in each count.
+Inclusion--exclusion gives the natural densities
+\[
+ \delta_+=\sum_{d\mid\rad v}\mu(d)D(d),\qquad
+ \delta_-=\sum_{d\mid\rad v'}\mu(d)
+ \big(D(2^{h+1}d)-D(2^{h+2}d)\big).
+\]
+Both are positive by \cite[Theorem 6]{PS} for the subgroup generated
+by \(\gamma_0\) over \(\Q\). Prescribe order valuation zero at every
+prime of \(v\) for the first population, and zero at its odd primes
+together with \(h+1\) at 2 for the second. An empty prescription has
+density one. Alternatively, for positivity, \cite[Main Theorem 1]{Per}
+gives positive Dirichlet density since the powers are Zariski dense
+in the torus. This agrees with the natural density just established.
+
+In reciprocal partial summation the error contributes a bounded
+endpoint term and, by \(\pi(x)\ll x/\log x\) and \(u=\log x\), at most
+a constant times \(\int_2^\infty(\log u)^{\omega(j)+3}u^{-3}\dd u<\infty\)
+on the tail. Mertens' estimate and \(\sum_p p^{-2}<\infty\) now give
+\[
+ \sum_{p\le K,\ p\in\mathcal P_\varepsilon}1/p
+   =\delta_\varepsilon\log\log K+O_{\gamma_0,v}(1),\quad
+ \prod_{p\le K,\ p\in\mathcal P_\varepsilon}(1+1/p)
+   \asymp_{\gamma_0,v}(\log K)^{\delta_\varepsilon}.
+\]
+
+For the positive sign let \(D\) be the lcm of the selected orders
+through \(K\), using 1 for an empty lcm. Require \(j\equiv0\bmod D\)
+and \(j\equiv-u\bmod v\). The moduli are coprime. For the negative
+sign take the lcm \(D\) of their odd parts and impose the same two
+conditions and \(j\equiv2^h\bmod 2^{h+1}\). Here \((D,2v)=1\).
+The last congruence agrees with \(-u\) modulo
+\(2^{\min(\vl_2(v),h+1)}\), including when \(u=0\).
+Each order is then \(2^{h+1}d\), \(d\mid D\), so \(j/(2^hd)\)
+is odd. In both cases \(\gamma_0^j\equiv\varepsilon\bmod p\)
+for every selected prime.
+
+Take the least positive solution and \(n=(j+u)/v\). Then
+\(0<j\le2^{h+1}vD\) and
+\(D\mid\lcm(1,\ldots,\lfloor K\rfloor)\), so \(\log n=O_{\beta,c}(K)\).
+Since \(|\beta^n-c|=\gamma_0^u|\gamma_0^j-\varepsilon|\), we obtain
+\[
+ I(|\beta^n-c|)\gg_{\beta,c}(\log\log n)^{\delta_\varepsilon}
+ \quad\text{infinitely often}.
+\]
+The divergent lower products preclude finitely many indices. The
+argument excludes a zero row automatically and uses no uniform strip.
+This completes Theorem~\ref{th:dich}.
+
+\section{Quantitative consequences for the shifted sequence}
+\subsection{Maxima and recurrence}\label{sec:max}
+Put \(M_*=\sup_{n\ge2} F(n)\), and write \(M_0,M_1\) for the even
+and odd suprema. No ordinary exponent maximizes \(F\), even on a
+fixed residue class of positive modulus \(D\). For \(n>2\) put
+\(B=2^n-3>1\). For any positive multiple \(h\) of
+\(\lcm(D,\ph(B^2))\) one has
+\[
+ 2^{n+h}-3=B(1+cB),\qquad c\in\Z_{>0}.
+\]
+The factors are coprime and \(I(1+cB)>1\). For \(n=2\) any later
+allowed exponent works. Thus each progression supremum is a limsup.
+
+There is a continuous extension of \(\log F\) to the profinite
+integers \(\Zh=\varprojlim_d\Z/d\Z\). For \(q>3\) prime set
+\[
+ b(q,j)=\log\frac{\sum_{a=0}^j q^{-a}}{\sum_{a=0}^{j-1}q^{-a}},
+ \quad E(q,j)=\ord_{q^j}(2),\quad
+ \mathcal L(z)=\sum_{q>3}\sum_{j\ge1}b(q,j)
+ \ind_{\{2^z\equiv3\bmod q^j\}} .
+\]
+The event is read modulo \(E(q,j)\) and is empty or a single residue.
+For ordinary \(n\ge2\) the series telescopes to \(\log F(n)\).
+As \(0<b(q,j)\le q^{-j}\), higher powers converge uniformly.
+For first powers any finite subsum on \(q>y\) is bounded by
+\(O(1/\log y)\) on the dense ordinary exponents by Theorem~\ref{th:dich}.
+It has the same bound everywhere by periodicity. This proves uniform
+convergence. Compactness gives a maximum on every closed residue
+class, equal to the ordinary supremum by density. Appendix~\ref{ap:law}
+quantifies approximation in distribution with several affine arguments.
+
+\subsection{A reproducible lower bound}\label{sec:num}
+\begin{prop}\label{pr:floor}
+There is an odd arithmetic progression on which every \(n\ge2\)
+satisfies \(F(n)>1.620468979990899425\).
+\end{prop}
+\begin{proof}
+We supply a finite integer certificate. The companion tables
+\texttt{crt.tsv} and \texttt{powers.tsv} and the checks in
+Appendix~\ref{ap:compute} give an odd class modulo \(B\) forcing
+126,612 prime powers with distinct bases at most 50 million. Their
+local factors have product \(>1.602017587267396\).
+The support of \(B\) lies below 25 million. For even \(m=2,4,\dots,24\)
+the class fixes \(n\bmod m\) to the respective residues
+\[
+ (s_m)=(1,3,1,3,7,7,13,3,13,7,19,19).
+\]
+In this construction only, \(m\) denotes a cofactor.
+
+At each fresh prime \(p>25\cdot10^6\) consider a prime \(q=mp+1\)
+for which
+\begin{equation}\label{eq:digit}
+ 2^{s_mp}\equiv 3^p\pmod q .
+\end{equation}
+Because \(1<2^m<q\), the order of \(2^m\) is \(p\). Its powers
+are exactly the \(p\)-th roots of unity. Equation~\eqref{eq:digit}
+therefore allows one class of \((n-s_m)/m\bmod p\), equivalently
+one fresh class of \(n\bmod p\), forcing \(q\mid 2^n-3\).
+Keeping at most one choice per \(p\) preserves compatibility by CRT.
+Each \(q\) exceeds the original bases, and its predecessor's largest
+prime factor uniquely recovers \(p\).
+
+In the first two rows below take the first passing cofactor in increasing
+order. In the third take \(p=12k-1,\ m=2\), when \(q=24k-1\) is
+prime. Both 2 and 3 are squares modulo this \(q\), so Euler's criterion
+gives \eqref{eq:digit}. In the last row take \(p=6k+1,\ m=4\)
+and check \eqref{eq:digit}. The last two sets are disjoint modulo 3.
+The right column sums \(\lfloor10^a/(q+1)\rfloor\).
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range of \(p/10^6\)&\(a\)&Selected primes&Integer sum\\
+\midrule
+\((25,400]\)&17&2,443,298&473,858,880,684,828\\
+\((400,6400]\)&18&30,195,526&3,610,925,433,345,506\\
+\((6400,1280000]\)&18&1,136,616,757&2,703,218,167,185,342\\
+\((6400,25600]\)&18&21,819,464&399,041,858,075,851\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(E_{10}(x)=\sum_{j=0}^{10}x^j/j!\) use
+\(\log(1+1/q)>1/(q+1)\) and \(e^x>E_{10}(x)\) for \(x>0\).
+Multiplying the base floor by \(E_{10}\) of the first scaled sum
+and rounding down to 18 places gives \(1.609626904348732946\).
+Multiplying this floor by \(E_{10}(6713185458606699/10^{18})\)
+from the other three rows and rounding down gives the stated bound.
+The proof needs neither a numerical upper bound nor a hypothesis
+on the supply of prime pairs.
+\end{proof}
+
+The separate numerical supplement records larger calculations with
+different levels of reproducibility. Their reported upper ceilings and
+additional progressions are outside the proof of Proposition~\ref{pr:floor}.
+
+\section{Two signs with variable support}\label{sec:sign}
+\subsection{The distribution of the two-part of the order}
+Let \(f>1\) be the squarefree positive integer representing the square
+class of \(g\). Ignore temporarily the odd-order condition in
+\eqref{eq:order}. Write \(\mathcal D_\pm\) for the remaining conditions
+at \(q\nmid 2AB\), and \(d_t^\pm\) for the entries of the following table.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case&\(d_t^+\)&\(d_t^-\)\\
+\midrule
+\(f\ne2\)&\(2^{-t}/3\)&\(1-2^{1-t}/3\)\\
+\(f=2,\ t=0\)&\(7/24\)&\(7/24\)\\
+\(f=2,\ t=1\)&\(1/3\)&\(7/12\)\\
+\(f=2,\ t\ge2\)&\(2^{-t-1}/3\)&\(1-2^{-t}/3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{lem}\label{le:sector}
+Uniformly in primitive \(g,t\) and \(Y>X\ge(e+H)^{2048}\),
+\[
+ \sum_{X<q\le Y,\ q\in\mathcal D_\pm}1/q
+ = d_t^\pm\log(\log Y/\log X)+O(1).
+\]
+\end{lem}
+\begin{proof}
+At scale \(x\) put \(\eta=1/640,\ K=\lfloor\eta\log x/\log2\rfloor+3\).
+Use \(D'=2^{K+1},d=2^K\) in Section~\ref{sec:count}. A uniform
+automorphism acts by a uniform unit \(c\bmod D'\) on roots of unity
+and a translation \(i\bmod d\) on \(z\). When \(f\ne2\), the quadratic
+conductor has an odd prime divisor and the translation is uniform.
+When \(f=2\) its parity satisfies \((-1)^i=(2/c)\), the quadratic
+character modulo 8, and it is uniform within this parity.
+This follows by acting on \(z^{d/2}\) and using the degrees already proved.
+
+For \(r=\vl_2(q-1)\le K\), the condition that \(g\) be a
+\(2^j\)-th power for \(0\le j\le r\) is \(2^j\mid i\).
+Indeed Frobenius fixes the relevant roots of unity and must fix a
+radical. Thus \(\vl_2(o_q)=r-\min(r,\vl_2(i))\).
+These are conjugacy-invariant tests. In the uniform cyclotomic model
+\(r\) has probability \(2^{-r}\) for \(r\ge1\), until truncation.
+In the unrestricted translation case the probability of order
+valuation \(t+1\) given \(r>t\) is \(2^{t-r}\). Its weighted sum
+is \(2^{-t}/3\). When \(f=2\), residues \(3,7,5\bmod8\) give
+order valuations \(1,0,2\) respectively. For \(r\ge3\) the translation
+is even. The probability of order valuation \(j\ge1\) becomes
+\[
+ \tfrac14\ind_{\{j=1,2\}}+\sum_{r\ge\max(3,j+1)}2^{j-2r}.
+\]
+These sums and \(d_t^-=1-\sum_{a\ge t}d_a^+\) give the table.
+
+The omitted \(r>K\) have model mass at most \(2^{-K}\) and cost
+\(O(x^{1-\eta}+1)\) by counting integers. By \eqref{eq:fsw} the
+remaining count through \(x\) has error
+\(O(x^{1-1/32+2\eta}(H+\log x))\), with a further \(O(1+H)\)
+for excluded primes. Above the specified threshold the total error
+is \(O(x^{1-\eta})\). Partial summation proves the lemma.
+\end{proof}
+
+\subsection{Upper bound in Theorem~\ref{th:joint}}
+Split the reciprocal sums at \(X=(e+R)^{2048}\). Below \(X\) the total
+mass is at most \(\log L+O(1)\). A sum prime other than 2 must be
+\(1\bmod P,\ P=2^{t+1}\). Its population has reciprocal mass
+at most \(2^{-t}\log L+O(1)\), uniformly in \(t\).
+Indeed through \(2P\) the cost is \(O(1/P)\).
+Partial summation of Brun--Titchmarsh up to \(e^P\) costs
+\(O((1+\log P)/\ph(P))\). Beyond \(e^P\), \eqref{eq:fsw} in the
+cyclotomic field for the identity class has integrable error
+\(O(x^{1-1/32}\log(xP))\), giving the assertion also when \(X\le e^P\).
+
+By Proposition~\ref{pr:union} the contribution beyond
+\(\exp(2048(U+L))\) is bounded. From \(X\) to this point the length
+on the \(\log\log\) scale is \(\log Q+O(1)\). Lemma~\ref{le:sector}
+charges at most \((u d_t^++v d_t^-)\log Q+O_{u,v}(1)\).
+For \(u\le v\) the union suffices throughout. Suppose \(u>v\), and
+write \(a_0=\log L,\ b_0=\log Q\). The small prime charge is at most
+\([v+(u-v)2^{-t}]a_0+O_{u,v}(1)\).
+At \(t=0\) the generic pair dominates. At \(t=1\) the exceptional
+pair dominates. For \(t\ge2\) the total up to bounded error is at most
+\[
+ [v+(u-v)z]a_0+[v+(u-2v)z/d]b_0,\quad
+ z=2^{-t},\quad d=3\ \text{or}\ 6 .
+\]
+This affine function is bounded by its larger endpoint at \(0,1/2\).
+At \(1/2\) the exceptional \(t=1\) coefficient of \(b_0\) exceeds
+the two extrapolations by \((2u-v)/12\) and \((u-v)/4\), respectively.
+At zero the charge is \(v(a_0+b_0)\). Exponentiating yields the
+three claimed alternatives.
+
+\subsection{Simultaneous lower bounds}
+We first realize large small-prime products at \(m=1\). For large
+\(R\), put \(y=c_0R\) with \(c_0>0\) a sufficiently small absolute
+constant. Take \(g\) to be an odd positive integer congruent to
+\(3\bmod9\) and to \(-1\) at all primes \(5\le q\le y\).
+The least positive CRT representative has
+\(\log g\le\log18+\sum_{5\le q\le y}\log q\le R\) by the prime
+number theorem. Its valuation at 3 is one, so it is primitive with
+\(f\ne2\). Pair \(g\) with 1. The sum index is \(\gg L\).
+Replacing \(-1\) by \(1\) gives this lower bound for the difference.
+This CRT choice avoids any need to bound the least prime in a progression.
+
+When \(U\) exceeds a sufficiently large absolute multiple of \(L\),
+let \(m_0\) be the odd part of the lcm through \(\lfloor e^{cU}\rfloor\).
+By Mertens a small absolute \(c>0\) ensures \(m/\ph(m)\le U\)
+for \(m=m_0\) or \(2m_0\). Every odd part of \(o_q\) through
+\(e^{cU}\) divides \(m_0\). For the first term take the preceding
+\(g\) with residues \(-1\) and use \(A=g^{m_0},B=1\).
+The small primes persist, and Lemma~\ref{le:sector} on
+\((X,e^{cU}]\) gives mass \(\frac13\log Q+O(1)\) to each sign.
+
+For the middle term put \(m=2m_0,\ g=2b_0^2\) with \(b_0\) odd
+(here \(b_0\) is an integer). At \(q\le y,\ q\equiv1\bmod4\),
+choose \(g\bmod q\) of order four. This is a square at
+\(q\equiv1\bmod8\) and a nonsquare at \(q\equiv5\bmod8\),
+so its quotient by 2 is a square. At \(q\equiv3,7\bmod8\) choose
+\(-1,1\) respectively, again twice a square. CRT gives \(b_0\) with
+\(\log(2b_0)\le R\) on decreasing \(c_0\), whence \(H\le R\).
+The valuation at 2 guarantees primitivity. The two signs now each get
+half the small reciprocal mass up to \(O(1)\), by the prime number
+theorem in the fixed classes modulo 4. The larger primes give the
+pair \((1/3,7/12)\) in Lemma~\ref{le:sector}.
+
+For bounded \(R\) take \(g=3,2\) in these constructions, absorbing
+the bounded small factors. The full lcm through \(\lfloor e^{cU}\rfloor\)
+with \(g=2\) gives difference index \(\gg U\) by Section~\ref{sec:sharp}.
+Together with the small-prime difference construction this realizes
+\((LQ)^v\) as a lower bound. When \(U\ll L\), \(Q\) is bounded
+and the constructions at \(m=1\) suffice, using any admissible pair
+if \(R\) too is bounded. This proves Theorem~\ref{th:joint}.
+
+\subsection{Fixed support and prescribed contents}\label{sec:deficit}
+For fixed \(S\), Lemma~\ref{le:sector} and the tail in
+Proposition~\ref{pr:union} imply \(\Ip\ll_S M^{1/3}\). This is
+sharp on every nonempty \(S\). Take \(g\) an odd prime of \(S\) and
+\(m\) the odd part of the lcm through \(k\), or \(g=2\) and twice that
+odd part when \(S=\{2\}\). Then \(M\asymp\log k\), and all odd
+parts of orders through \(k\) divide \(m\). The table gives the lower bound.
+The following finer criterion describes the loss for any prescribed \(m\).
+
+\begin{prop}\label{pr:def}
+For odd primes \(\ell\) put \(h_\ell=\ell^{1+\vl_\ell(m)}\),
+\(H_0(x)=\sum_{h_\ell\le x}h_\ell^{-1}\), and
+\[
+ J=\int_1^M\min(1,H_0(e^u))\frac{\dd u}{u}.
+\]
+For the difference put \(P=1\), for the sum \(P=2^{t+1}\).
+There exist positive constants \(c_S,C_S\) such that
+\[
+ c_SJ/P-C_S\le d_t^\pm\log M-\log I_\pm\le C_SJ/P+C_S .
+\]
+Thus \(I_\pm\asymp M^{d_t^\pm}\) along a family precisely when
+\(J/P\) stays bounded there.
+\end{prop}
+The proof is in Appendix~\ref{ap:def}. For the difference the criterion
+for order \(M\) itself is bounded \(J+2^{-t}\log M\), by the table.
+
+\section{Limits and open questions}
+The constants in a fixed-support inequality need not be uniform in
+the support. If the two inputs share a factor supported on \(S\), one
+may first cancel it without changing \eqref{eq:m}, at a cost at most
+\(\prod_{p\in S}(1-1/p)^{-1}\) by \eqref{eq:euler}. There is no such
+bound for an unrestricted common factor. The polynomial comparison
+in Appendix~\ref{ap:ff} illustrates the effect of a common exponent
+modulus in a different setting.
+
+The exact values of \(M_0,M_1,M_*\) and the structure of the maximizing
+profinite exponents remain open here. It would be useful to determine
+optimal leading constants in Theorem~\ref{th:joint}, including the
+transitions between its three terms. A further question is whether
+one can obtain the fixed-support bound without using a fixed-width
+zero-free theorem. The divergence in Appendix~\ref{ap:tests} gives a
+specific obstruction to one truncation of the prime tests.
+
+\section{AI methodology and verification}\label{sec:credit}
+The project records credit Edgar Espinoza with selecting the questions,
+directing the programme and coordinating decisions. AI systems
+developed the mathematical arguments and generated most of the text.
+Espinoza identifies the reported research tools as Anthropic's Claude
+and Fable and OpenAI's Astra. OpenAI ChatGPT prepared this edition
+and its corrections. Exact runtime identities remain unverified. The research process included
+theorem extraction, adversarial AI review, dependency checks and
+mathematical adjudication. The moving lower cutoff in
+\eqref{eq:window} and the proof of the mixed-level calculation in
+Appendix~\ref{ap:tests} arose during review. A first version of the
+prime-level estimate lost a factor \(\log(2M)\).
+
+No independent human mathematical verification or formal certification
+of this paper has been obtained. The external formalisation reported
+in \cite{CT,Axiom} concerns the analytic input. We have not replayed
+its proof-assistant kernel or independently certified external work.
+Computations supporting Proposition~\ref{pr:floor} have been repeated
+for this edition. They certify finite inequalities, independently of the
+asymptotic proofs.
+
+\section*{Acknowledgments and attribution}
+The question is due to Erd\H{o}s. The earlier interval result of
+Everest and Shparlinski is material to the history of the question.
+The analytic tools, classical order results and finite-field argument
+are credited where used. The accompanying claim register records the
+development of the results and the limits of the numerical evidence.
+Corrections and independent checks are welcome.
+
+\smallskip\noindent\textbf{Materials.}
+The companion archive, version 1.0.0-rc.2, includes the
+\href{../scripts/base.py}{certificate verifier},
+\href{../results/extension.tsv}{first enumeration},
+\href{../results/upper.tsv}{extended enumeration} and
+\href{../results/pairs.tsv}{prime-pair totals}.
+Links are relative to the manuscript in the release tree.
+See the accompanying notices for manuscript and software terms.
+Third-party material retains its own terms.
+
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{P37_PUBLICATION_REFERENCES_V2}
+\endgroup
+\appendix
+\section{The deficit for a prescribed content}\label{ap:def}
+\begin{proof}[Proof of Proposition~\ref{pr:def}]
+By \eqref{eq:euler} and Lemma~\ref{le:sector}, the deficit is, up
+to \(O_S(1)\), the reciprocal weight \(W\) through \(Y=e^M\) of primes
+in the required sector whose odd order part fails to divide \(m\).
+Indeed the actual tail above \(Y\) is \(O_S(1)\) by
+Proposition~\ref{pr:union} for \(M\) large, and by Mertens and the same
+proposition for bounded \(M\). The prime 2 and the primes of \(S\) may be omitted at bounded cost.
+
+\emph{Lower bound.} On \((x,2x]\) take \(\eta=1/640\),
+\(P\le x^\eta\) and retain \(h=h_\ell\le x^\eta\).
+Let \(R_0\) be the odd part of the conductor of \(\Q(\sqrt g)\).
+Put \(r=3\) for the difference and \(r=\max(3,t+2)\) for the sum.
+Impose
+\[
+ q\equiv1\bmod\lcm(R_0,h),\quad \vl_2(q-1)=r,\quad
+ \vl_2(o_q)=\begin{cases}0&(-),\\t+1&(+),\end{cases}
+ \quad g\notin(\F_q^\times)^\ell .
+\]
+These primes fail the odd condition since
+\(\vl_\ell(o_q)=\vl_\ell(q-1)>\vl_\ell(m)\).
+For \(D'=2^{r+1}\lcm(R_0,h)\), \(d=2^r\ell\) the specified
+cyclotomic coordinate has quadratic character \(+1\).
+The translation is uniform among even residues. The dyadic requirement
+has probability at least \(1/4\), since the difference requires zero
+modulo 8 and the sum requires valuation \(r-t-1\in\{1,2\}\).
+Independently, the odd nonpower test has probability \(1-1/\ell\).
+The density is therefore \(\gg_S1/(Ph)\). The degrees are
+\(O_S(x^{4\eta})\). Equations~\eqref{eq:fsw} and \eqref{eq:disc}
+give a lower bound for the sum of counts of
+\[
+ a_S x H_0(x^\eta)/(P\log x)-O_S(x^{1-1/32+5\eta}\log x)
+\]
+for some \(a_S>0\). Two different events require \(q\equiv1\bmod Phh'\).
+The modulus is at most \(x^{3\eta}\) and its totient is \(\gg Phh'\).
+Brun--Titchmarsh therefore bounds the sum of pair counts by
+\(b x H_0(x^\eta)^2/(P\log x)\) with absolute \(b>0\).
+
+For event multiplicity \(j\), independent thinning followed by the first
+two inclusion--exclusion terms gives
+\(\ind_{j>0}\ge\lambda j-\lambda^2\binom j2\) for \(0\le\lambda\le1\).
+Choose \(\lambda=\min(1,a_S/(2b))/(1+H_0(x^\eta))\).
+This replaces \(H_0\) in the lower bound by a constant times
+\(\min(1,H_0)\). Divide by \(2x\) and sum complete dyads through \(Y\).
+The errors are summable. With \(u=\log x\), the integrand
+\(\min(1,H_0(e^{\eta u}))/u\) has bounded total variation for
+\(u\ge1\), being the product of bounded monotone factors.
+The sum thus differs from the integral divided by \(\log2\) by \(O(1)\).
+Scaling by \(\eta\) loses at most \(\log(1/\eta)\) in the integral.
+The restriction \(P\le x^\eta\) costs
+\(O((1+\log(1+\log P))/P)=O(1)\) after division by \(P\).
+This proves the lower estimate.
+
+\emph{Upper bound.} Write \(T=\log M\),
+\(F_0(s)=H_0(\exp(e^s))\), and let \(V\) be the first point of
+\([0,T]\) where \(F_0\ge1\), or \(T\) if there is none. Above \(V\)
+on this scale the sector costs \(O_S(1+(T-V)/P)\) by
+Lemma~\ref{le:sector}, since \(d_t^\pm\ll1/P\), and \(T-V\le J\).
+Below \(V\) a missed prime is \(q=1+kPh\) for some \(k\ge1\).
+With \(s_h=\log\log h\) we have
+\[
+ \sum_{s_h\le V}\frac{1+V-s_h}{h}
+ =F_0(V)+\int_0^V F_0(s)\dd s\le 4/3+J.
+\]
+Here \(h\ge3\) and the first crossing jumps by at most \(1/3\).
+
+Group \(j\le s_h<j+1\) and put \(\epsilon=(1+V-j)^{-2}\).
+For \(k\ge h^\epsilon\), partial summation of Brun--Titchmarsh from
+\(Ph\,h^\epsilon\) to \(\exp(e^V)\) costs
+\[
+ \ll\frac{1+\log^+(e^V/(\epsilon\log h))}{\ph(Ph)}
+ \ll\frac{1+V-s_h}{Ph},
+\]
+where \(\log^+x=\max(0,\log x)\). Indeed the endpoint is
+\(O(1/(Ph))\) by counting integers and the integral has denominator
+\(x\log(x/(Ph))\). An empty interval costs zero. For \(k<h^\epsilon\)
+and \(h=\ell^a,\ a\ge2\), trivial counting costs \(O(1/P)\) in total
+by convergence of \(\sum_{\ell,a\ge2}(1+a\log\ell)/\ell^a\).
+
+For \(h=\ell\) prime we use, uniformly in integers \(B\ge1,\ z\ge3\),
+\begin{equation}\label{eq:pair}
+ \#\{\ell\in(z,2z]:\ell,\ B\ell+1\ {\rm prime}\}
+ \ll \frac B{\ph(B)}\frac z{\log^2z}.
+\end{equation}
+For odd \(B\) this count is zero. For even \(B\), repeat
+Lemma~\ref{le:avoid} excluding zero and also \(-B^{-1}\bmod p\)
+when \(p\nmid B\). The CRT errors and truncation estimate are unchanged,
+and \(1-2/p\le(1-1/p)^2\) gives the stated product bound.
+With \(B=kP\), sum on dyads for \(\log\ell\ge e^j\) to obtain
+\(O(1/(\ph(kP)e^j))\) for each \(k\). Here \(k\le\exp(\epsilon e^{j+1})\).
+Since \(\ph(kP)\ge\ph(k)\ph(P)\) and
+\(\sum_{k\le K}1/\ph(k)\ll1+\log K\), the shell costs
+\(O((e^{-j}+\epsilon)/P)\). The latter summatory estimate follows by
+expanding \(k/\ph(k)=\sum_{d\mid k}\mu^2(d)/\ph(d)\) and using the
+convergent product for \(\sum\mu^2(d)/(d\ph(d))\). Summing the shells
+proves the upper estimate.
+\end{proof}
+
+\section{Full prime-power tests and the historical bound}\label{ap:tests}
+For \(q\nmid6\) put \(\theta=3\cdot2^{-n}\). Say that \(q\) passes at
+\(\ell\) if \(\ell\nmid\ord_q(\theta)\), equivalently if \(\theta\)
+is an \(\ell^{\vl_\ell(q-1)}\)-th power. Fix \(A_0>0\) and impose all
+tests at \(\ell\le(\log q)^{A_0}\). Define
+\[
+ U_\ell=1-\frac{\ell}{\ell^2-1},\qquad
+ \alpha_i=3e^{-\gamma}J_i\prod_{\ell\ge5}
+ \frac{U_\ell}{1-1/\ell},\quad
+ (J_0,J_1)=(13/48,43/192)
+\]
+where products over \(\ell\) are over primes.
+\begin{prop}\label{pr:tests}
+Uniformly in \(n\ge2\) held fixed within the sum, with \(i=n\bmod2\),
+\[
+ \sum_{\substack{3<q\le x\\q\ {\rm passes\ all\ indicated\ tests}}}1/q
+ =\frac{\alpha_i}{A_0}\log\log\log x+O_{A_0}(1).
+\]
+\end{prop}
+\begin{proof}
+On \((X,2X]\) write \(u=\log\log X\) and freeze the cutoff \(z\)
+at either endpoint. For each tested prime choose the least integer
+\(b_\ell\) with \(\ell^{b_\ell}\ge Y=(\log X)^{A_0+5}\).
+Declare a failure if \(\ell^{b_\ell}\mid q-1\).
+This changes at most \(O_{A_0}(X/\log^5 X)\) outcomes, by counting
+integers and summing \(X/Y+1\) over the levels.
+
+For a tuple containing 2, 3 and selected other primes put
+\(D=\prod\ell^{b_\ell}\) over the tuple. In
+\(\Q(\zeta_D,\theta^{1/D})\) the relative degree is \(D/2\) for
+large \(X\). Indeed the valuation at 3 is one and the quadratic
+conductor is 12 for even \(n\), 24 for odd \(n\), each dividing \(D\).
+By the degree argument of Section~\ref{sec:count}, the pairs of
+translation and unit coordinates \((b,c)\) satisfy precisely
+\((-1)^b=\chi(c)\), with \(\chi\) the quadratic character of the
+corresponding field. For \(e=\vl_\ell(c-1)<b_\ell\) a pass requires
+\(b\equiv0\bmod\ell^e\) by the Frobenius test. These conditions
+are conjugacy invariant.
+
+We compute the probabilities with uniform unit coordinates, allowing
+all valuation lengths first. For odd \(\ell\), \(e=0\) has probability
+\(1-1/(\ell-1)\), and \(e=j\ge1\) has probability \(\ell^{-j}\).
+The mean of \(\ell^{-e}\) is \(U_\ell\), also valid at 2 with
+zero probability at \(e=0\). The translation parity couples 2 and 3.
+Writing \(\chi=\chi_{-4}\chi_{-3}\) or \(\chi_{-8}\chi_{-3}\)
+in fundamental discriminant notation, conditional survival at 2 is
+\(2^{-e}(1+\chi(c))\). The signed mean at 3 is
+\(-1/2+\sum_{j\ge1}9^{-j}=-3/8\).
+At 2 it is \(-1/4+\sum_{j\ge2}4^{-j}=-1/6\) for the first
+character, and \(-1/16+\sum_{j\ge3}4^{-j}=-1/24\) for the second,
+since the two classes of valuation one cancel in the latter case.
+Adding the products of the signed means to \(U_2U_3=5/24\)
+gives \(J_0,J_1\). The other levels are independent in this finite
+group model by CRT. The model truncation costs at most
+\(\sum_{\ell\le z}1/\ph(\ell^{b_\ell})\ll_{A_0}(\log X)^{-5}\)
+by reduction of uniform units.
+
+Impose passes at 2 and 3, and use adjacent Bonferroni truncations of
+orders \(\lfloor u\rfloor,\lfloor u\rfloor+1\) for failures at the other
+levels. In the truncated model their sum of probabilities is
+\(\lambda=O_{A_0}(1+\log u)\) by Mertens. The difference between
+the model bounds is at most \(\lambda^j/j!=O_{A_0}(u^{-4})\)
+at the intervening order \(j\asymp u\). For each term
+\(\log D=O_{A_0}(u^2)\), since \(\ell^{b_\ell}<\ell Y\), and
+there are \(\exp(O_{A_0}(u^2))=X^{o(1)}\) terms. Equation~\eqref{eq:disc}
+applies with support \(\{2,3\}\), uniformly in \(n\). Thus
+\eqref{eq:fsw} for each corresponding class union, summed over the
+terms, has total error \(X^{1-1/32+o(1)}\) on any initial portion
+of the dyad. This justifies transferring the model bounds.
+
+The density to the required accuracy is
+\[
+ J_i\prod_{5\le\ell\le z}U_\ell
+ =\frac{\alpha_i}{\log z}+O((\log z)^{-2}),
+\]
+since \(U_\ell/(1-1/\ell)=1-1/((\ell-1)^2(\ell+1))\) and the
+Mertens product with 2 and 3 removed has leading constant
+\(3e^{-\gamma}\). Both endpoint cutoffs give
+\(\alpha_i/(A_0u)+O_{A_0}(u^{-2})\). Monotonicity brackets the moving
+test between them. For \(X\le T\le2X\), partial summation therefore
+gives reciprocal mass
+\[
+ \frac{\alpha_i}{A_0}\int_X^T
+ \frac{\dd t}{t\log t\log\log t}
+ +O_{A_0}\left(\frac1{\log X(\log\log X)^2}\right).
+\]
+The error is summable over dyads, including a last partial dyad.
+\end{proof}
+
+Every actual divisor prime passes all these tests. Take \(A_0=1\)
+and \(x=n\). The larger primes of \(2^n-3\) number at most
+\(n\log2/\log n\), hence cost \(O(1/\log n)\) in reciprocal mass.
+Exponentiation gives
+\(F(n)\ll(\log\log n)^{\alpha_i}\) for all sufficiently large \(n\).
+Since \(\alpha_1<\alpha_0<(13/16)e^{-\gamma}\), this recovers
+the earlier order on the present external basis. The test population
+has divergent reciprocal mass for each fixed \(A_0\), whereas the
+actual divisors have uniformly bounded mass. A majorant based solely
+on these passes cannot prove boundedness by summing their reciprocals.
+
+\section{A uniform law for moving progressions}\label{ap:law}
+\begin{prop}
+Fix \(k\ge1\). Let \(H_1\to\infty\) through integers and take integral
+\(A_i,D_i\) such that \(A_i+D_i m\ge2\) for every
+\(0\le m<H_1,\ 1\le i\le k\). Set
+\(G(z)=(\mathcal L(A_i+D_i z))_{i=1}^k\).
+For \(Z\) Haar uniform on \(\Zh\),
+\[
+ \sup_{\operatorname{Lip}(f)\le1}
+ \left|\frac1{H_1}\sum_{m=0}^{H_1-1} f(G(m))-\E f(G(Z))\right|
+ \ll_k(\log H_1)^{-2}.
+\]
+The Lipschitz constant uses Euclidean distance. The estimate is uniform
+in the maps and also holds after coordinatewise exponentiation.
+\end{prop}
+\begin{proof}
+Write \(U=\log H_1,\ y=U/100,\ T=\exp(U^2)\), and
+\(M_y=\prod_{p\le y}p^{\lfloor4\log y/\log p\rfloor}\).
+Then \(\log M_y\sim4y\) by the prime number theorem, hence
+\(M_y\le H_1^{1/10}\) eventually. Condition on one common
+\(m=s\bmod M_y\). The residue probabilities under the two laws
+differ in total absolute sum by \(O(M_y/H_1)\). The parameter
+\(m'=(m-s)/M_y\) is now Haar uniform or runs through
+\(N_s=H_1/M_y+O(1)\) consecutive integers. Constant coordinates agree.
+For another coordinate put \(M=|D_i|M_y,\ s_i=A_i+D_i s\).
+Each nonempty event in Section~\ref{sec:max} has conditional period
+\(r=E(q,j)/(E(q,j),M)\), so its two probabilities are \(1/r\)
+and \(1/r+O(1/N_s)\).
+
+Truncate at prime bases through \(T\) with uniform error \(O_k(U^{-2})\).
+Keep frozen terms \(r=1\) and first powers with \(r=p\) a prime in
+\((y,U^3]\). The kept terms are finite, since each retained power
+divides some \(2^{Mp}-1\) or \(2^M-1\). Call the resulting vector \(G_0\).
+All rounding errors in event probabilities cost \(O_k(U^2/N_s)\),
+by the harmonic sum and the convergent higher-power majorant.
+For \(q\le y\), an unfrozen power must exceed \(y^4\), since its
+order divides \(\ph(q^j)\). Their total cost is \(O(y^{-3})\).
+For \(q>y^4\) higher powers cost \(O(y^{-4})\).
+For \(y<q\le y^4\) the part of \(q-1\) supported through \(y\)
+divides \(M_y\). Thus any unfrozen period exceeds \(y\), and the
+higher powers cost \(O(y^{-1}\sum_{q>y}q^{-2})=O(y^{-2})\).
+
+For first powers use
+\(\sum_{q\le T,\ q\equiv1\bmod d}1/q\ll\log U/\ph(d)\)
+for \(d\ge2\), by counting through \(2d\) and applying Brun--Titchmarsh
+on successive dyads. If \(\ell\le y\) divides \(r\), then
+\(q\equiv1\bmod\ell^{1+\lfloor4\log y/\log\ell\rfloor}\).
+Their combined cost is \(O(y\log U/y^4)\).
+For composite \(r\) supported above \(y\), take \(pp'\mid r\), allowing
+equality of the primes. Using the probability bound \(1/(pp')\) and
+\(q\equiv1\bmod pp'\) costs
+\(O((\log U)(\sum_{p>y}p^{-2})^2)=O(y^{-2})\)
+by the prime number theorem. Prime \(r>U^3\) cost
+\(O(U^{-3}\log U)\) by Mertens. Thus under either conditional law
+\(\E\|G-G_0\|\ll_k U^{-2}\).
+
+Write \(G_0=C_s+\sum_{y<p\le U^3}X_p(m'\bmod p)\), with
+nonnegative vectors independent under conditional Haar measure.
+We claim \(\sum_p\E_{\rm Haar}\|X_p\|\ll_k1/(U\log U)\).
+A possible first power has \(q=hp+1\) and costs at most \(1/(qp)\).
+For \(q\le U^{1000}\) use \eqref{eq:pair} on \(P<p\le2P\)
+with \(B=h\). Weighting by \(1/(hP^2)\) and summing \(h\le U^{1000}\)
+costs \(O(\log U/(P\log^2P))\). Summing dyadic \(P\ge y\) suffices.
+
+For \(q\in(Q,2Q]\), \(Q\ge U^{1000}\), every possible prime passes
+the power tests of prime degree on \(3\cdot2^{-s_i}\) for \(5\le\ell\le y\)
+prime, because the exponent is fixed modulo those levels.
+In addition \(q\equiv1\bmod p\). In the sieve of
+Proposition~\ref{pr:union}, for squarefree \(d\le y^2\) on the
+test primes, adjoin \(\zeta_p\) to each splitting field. These
+fields are unramified at \(p>y\), hence disjoint from the totally
+ramified \(\Q(\zeta_p)\). The intersection density becomes
+\(1/((p-1)d)\). The same argument holds if \(s_i\) is negative,
+since the valuation at 3 stays one. Equations~\eqref{eq:disc}
+and \eqref{eq:fsw} give the conservative error
+\(O((pd)^3 Q^{1-1/32}\log^2(Qpd))\) per intersection.
+With sieve support \(y\) the total is
+\(O(U^{17}Q^{1-1/32}\log^2(QU))\).
+The denominator is \(\gg\log y\) by grouping by radicals coprime to 6.
+Thus the count is \(\ll Q/((p-1)\log Q\log y)\), since the error
+is absorbed in the stated range. Weight by \(1/(pQ)\) and sum dyads
+through \(T\) to get \(O((\log U/\log y)\sum_{p>y}p^{-2})\).
+This proves the claim.
+
+For \(\|\xi\|\le c_k U^2\) put \(a_p=\exp(i\langle\xi,X_p\rangle)-1\)
+and \(K=\lfloor U/(100\log U)\rfloor\). Choose \(c_k>0\) small
+enough that \(\sum\E_{\rm Haar}|a_p|\le K/10\).
+Expand \(\prod(1+a_p)\) in degrees below \(K\). Stopping each branch
+at its \(K\)-th chosen factor leaves products of modulus one, so
+the remainder is bounded by \(\sum_{|J|=K}\prod_{p\in J}|a_p|\).
+Its Haar mean is at most \((K/10)^K/K!\le(e/10)^K\).
+A term of degree \(j\le K\), also with absolute values, has size at
+most \(2^j\) and period at most \(U^{3j}\). Its means differ by
+at most \(2^{j+1}U^{3j}/N_s\). There are at most \(U^{3j}\) terms.
+Since \((2U^6)^K=H_1^{.06+o(1)}\), the summed discrepancy through
+degree \(K\) is \(O(H_1^{-1/2})\). This also controls the empirical
+remainder. The two characteristic functions for \(G_0\) thus differ
+by \(O(e^{-cK})\) on the indicated ball for some \(c>0\).
+
+Finally subtract \(f(0)\) and extend from a fixed bounding cube by
+periodic reflection. The cube exists by boundedness and positivity
+of the summands. Convolve in each rescaled coordinate with the
+normalized kernel \((\sin(Jx/2)/\sin(x/2))^4\). Its integral is
+\(\asymp J^3\) by considering \(|x|\le1/J\) and the majorant
+\(O(\min(J,1/|x|)^4)\) on \([-\pi,\pi]\). Its normalized first
+absolute moment is \(O(1/J)\) by the same majorant, and the degree
+is \(2(J-1)\). Choose \(J\asymp_k U^2\) small enough in constant
+factor for the frequency ball. The approximation costs \(O_k(U^{-2})\).
+The \(O_k(J^k)\) bounded Fourier coefficients cost
+\(O_k(J^k e^{-cK})=o(U^{-2})\) in comparison. Restore the discarded
+terms, average over residues and use that exponentiation is Lipschitz
+on the fixed cube. This proves both assertions.
+\end{proof}
+
+\section{A finite-field comparison}\label{ap:ff}
+Let \(A,B\in\F_q[T]\) be nonzero, coprime and multiplicatively
+independent in \(\F_q(T)^\times\). Put \(D=\deg A+\deg B\).
+For positive \(a,b,d\), let \(Q=q^d,\ L=Q-1,\ h=(a,b,L)\).
+The number of distinct \(x\in\F_Q\) with \(A(x)^a=B(x)^b\) is at most
+\(D\lfloor\sqrt{Lh}\rfloor\). For \(h<L\) the short vector also
+follows from Kelley \cite[Lemma 4.1]{Kelley} with \(n=L/h\).
+At \(h=L\) his range \(1\le e\le n-1\) is empty. The lattice below
+then contains \((L,0)\), of norm \(L=\sqrt{Lh}\).
+The following direct proof covers both cases.
+
+The vector \((a,b)\bmod L\) has order \(L/h\), so
+\(\Z(a,b)+L\Z^2\) has index \(Lh\). The integer square from zero
+to \(\lfloor\sqrt{Lh}\rfloor\) in each coordinate contains more
+points than this index. Two in one coset give a nonzero difference
+\((u,v)\) in the lattice with the required sup norm.
+By coprimality both values at a solution are units. With
+\(w^\pm=\max(\pm w,0)\), each solution is a root of
+\(A^{u^+}B^{v^-}-A^{u^-}B^{v^+}\). Independence makes this polynomial
+nonzero, and its degree gives the bound.
+
+If \((a,b)=1\), each distinct monic irreducible factor of degree \(d\)
+of \(F=A^a-B^b\) supplies \(d\) distinct roots over \(\F_{q^d}\).
+There are at most \(Dq^{d/2}/d\) such factors. With \(|P|=q^{\deg P}\),
+geometric majorization gives
+\[
+ \log\sum_{\substack{G\mid F\\G\ {\rm monic}}}|G|^{-1}
+ \le\sum_{P\mid F,\ P\ {\rm monic\ irreducible}}
+       -\log(1-|P|^{-1})
+ \le2D\sum_{d\ge1}\frac{q^{-d/2}}d=-2D\log(1-q^{-1/2}).
+\]
+Multiplicity in positive characteristic does not affect the root
+count used here. The analogous integer argument lacks a common
+modulus \(q^d-1\) at a given scale.
+
+\section{Verification of the progression}\label{ap:compute}
+The two tab-separated tables in \texttt{data/} are the certificate.
+A row \((p,h,r)\) of the first specifies \(n\equiv r\bmod h\),
+with \(h\) a power of the prime \(p\). There are 126,793 distinct
+prime coordinates and their product of moduli \(B\) has 2,778,567
+bits. The second table consists of rows \((q,e)\) requiring \(q^e\)
+to divide the value. The verifier checks primality by trial division,
+strict ordering of the target bases, and all size bounds.
+
+For \(w=q^e\) put \(d=(B,\ph(w))\). Compute the class \(a\bmod d\)
+from the intersecting prime powers by ordinary CRT. The checks
+\(2^d\equiv1\bmod w\) and \(2^a\equiv3\bmod w\) suffice for the
+whole class. Requiring \(\ph(w)\mid B\) would be needlessly restrictive.
+The program multiplies the integers
+\[
+ P=\prod_{(q,e)}(q^{e+1}-1),\qquad Q=\prod_{(q,e)}q^e(q-1)
+\]
+by a balanced product tree. Its decisive check is
+\(0<10^{15}P-1602017587267396Q<Q\).
+For example, the first target is \(5^{11}\), and no factorisation of
+the full value of \(2^n-3\) is used.
+
+For the first two additional ranges the sieve marks composite \(p\)
+and, for each cofactor \(m\), marks \(p\equiv-m^{-1}\bmod r\)
+at every odd prime \(r\le400000\) not dividing \(m\).
+It works on odd \(p\) only. No candidate equals a sieving prime,
+and \(24(6.4\cdot10^9)+1<400000^2\). Thus all unmarked candidates
+are prime. A successful power test consumes the coordinate before the
+next cofactor. For the final two ranges sieve both linear forms in
+\(k\) through the square root of the larger maximum, at most
+\(1{,}600{,}000\). The forms avoid 2 and 3 automatically. For each
+other prime the program marks each form's one vanishing residue.
+Products for modular powering are widened to 128 bits before reduction.
+The sums fit unsigned 64 bits, even bounding the number of choices by
+the number of candidate coordinates and using the smallest denominator
+in each interval. The exact sums in Section~\ref{sec:num} and both
+Taylor floors are checked without floating-point arithmetic.
+\end{document}
