@@ -1,6 +1,6 @@
 # Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers
 
-**Edgar Espinoza · Research direction and coordination** · [ORCID](https://orcid.org/0009-0003-9145-9019) · Version 1.0.0-rc.2
+**Edgar Espinoza · Research direction and coordination** · [ORCID](https://orcid.org/0009-0003-9145-9019) · Version 1.0.0-rc.2 https://doi.org/10.5281/zenodo.25690523
 
 [Read the paper](source/P37_HEXAGON_MANUSCRIPT_V2.pdf) · [TeX](source/P37_HEXAGON_MANUSCRIPT_V2.tex) · [Bibliography](source/P37_PUBLICATION_REFERENCES_V2.bib) · [Claim register](J3_P37_CORRECTED_CLAIM_REGISTER_V1.json)
 
