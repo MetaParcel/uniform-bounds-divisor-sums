@@ -1,36 +1,72 @@
 cff-version: 1.2.0
-message: Please cite Edgar Espinoza and identify the manuscript version.
-title: Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers
+
+message: "Please cite the published mathematical preprint by Edgar Espinoza."
+
+title: "Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers"
+
 type: dataset
+
 authors:
-- given-names: Edgar
-  family-names: Espinoza
-  orcid: https://orcid.org/0009-0003-9145-9019
-version: 1.0.0-rc.2
-abstract: Write I(N) = σ(N)/N. For distinct coprime positive integers A, B supported on a fixed finite
-  set S of primes, let m be the greatest common divisor of the absolute prime valuations of A/B.
-  We prove max{I(|A−B|), I(A+B)} ≪_S m/φ(m). The order is sharp along a sequence. In particular,
-  I(2ⁿ−3) is bounded for n ≥ 2, strengthening the bound asked for by Erdős. The proof combines a
-  uniform count of splitting primes with a sieve whose lower cutoff varies with m/φ(m). We use the
-  zero-free theorem reported by Cureton and Thorner and the effective Chebotarev theorem of Frei,
-  Sofos and Widmer. We also characterize bounded fixed shifts, determine the joint order of the two
-  signs under independent bounds on prime support and content, and give an odd progression on which
-  I(2ⁿ−3) > 1.620468979990899425.
-keywords:
-- number theory
-- reciprocal divisor sums
-- multiplicative orders
-- Kummer extensions
-- sieve methods
-- fixed prime support
-- Erdős problems
-preferred-citation:
-  type: unpublished
-  title: Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers
-  authors:
   - given-names: Edgar
     family-names: Espinoza
     orcid: https://orcid.org/0009-0003-9145-9019
+
+version: 1.0.0
+date-released: "2026-12-27"
+
+doi: 10.5281/zenodo.25690523
+
+url: https://github.com/MetaParcel/uniform-bounds-divisor-sums
+
+abstract: >-
+  Write I(N) = σ(N)/N. For distinct coprime positive integers
+  A, B supported on a fixed finite set S of primes, let m be
+  the greatest common divisor of the absolute prime valuations
+  of A/B. We prove max{I(|A−B|), I(A+B)} ≪_S m/φ(m).
+  The order is sharp along a sequence. In particular,
+  I(2ⁿ−3) is bounded for n ≥ 2, strengthening the bound
+  asked for by Erdős. The proof combines a uniform count
+  of splitting primes with a sieve whose lower cutoff varies
+  with m/φ(m). We use the zero-free theorem reported by
+  Cureton and Thorner and the effective Chebotarev theorem
+  of Frei, Sofos and Widmer. We also characterize bounded
+  fixed shifts, determine the joint order of the two signs
+  under independent bounds on prime support and content,
+  and give an odd progression on which
+  I(2ⁿ−3) > 1.620468979990899425.
+
+keywords:
+  - number theory
+  - reciprocal divisor sums
+  - multiplicative orders
+  - Kummer extensions
+  - sieve methods
+  - fixed prime support
+  - Erdős problems
+
+preferred-citation:
+  type: unpublished
+
+  title: "Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers"
+
+  authors:
+    - given-names: Edgar
+      family-names: Espinoza
+      orcid: https://orcid.org/0009-0003-9145-9019
+
   year: 2026
-  notes: Manuscript, version 1.0.0-rc.2. AI-led research and review. No independent human mathematical
-    verification.
+
+  url: https://hexagonmath.org/2612.09382v1
+
+  notes: >-
+    Hexagon preprint hexagon:2612.09382v1.
+    Published December 27, 2026.
+    Predominantly AI-assisted mathematical research,
+    proof development, and adversarial verification
+    under human research direction.
+    Independent human mathematical verification
+    and complete proof-assistant certification
+    have not been obtained.
+    Historical priority remains undetermined.
+    Supporting materials are archived at
+    https://doi.org/10.5281/zenodo
