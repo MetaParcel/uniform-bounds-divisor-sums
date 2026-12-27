@@ -1,0 +1,38 @@
+{
+  "title": "Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers",
+  "version": "1.0.0-rc.2",
+  "contributor": "Edgar Espinoza",
+  "orcid": "0009-0003-9145-9019",
+  "role": "Research direction and coordination",
+  "ai_disclosure": "Primarily AI-generated research and text. Project records credit Edgar Espinoza with research direction and coordination. Edgar Espinoza reports Claude and Fable under Anthropic and Astra and ChatGPT under OpenAI. Exact runtime identities remain unverified. OpenAI ChatGPT prepared this edition. AI roles performed extraction, review and adjudication. No independent human mathematical verification or formal certification of this manuscript. No claim of global priority.",
+  "personal_understanding": "Objectives, methodology, significance and conclusions. AI relied on for proof details and verification.",
+  "independent_human_mathematical_verification": false,
+  "full_formal_certification_of_P37": false,
+  "imported_formalization": "Concerns an external analytic input only. No independent kernel replay or formal certification of P37.",
+  "manuscript": {
+    "filename": "source/P37_HEXAGON_MANUSCRIPT_V2.pdf",
+    "bytes": 504959,
+    "sha256": "51faf0f6dbe3c27464d1d7738cf828b95cc8154909b191983d5e37c70e87c80a"
+  },
+  "source": {
+    "filename": "source/P37_HEXAGON_MANUSCRIPT_V2.tex",
+    "bytes": 62756,
+    "sha256": "57d4d2dbfc385e761394d0e54e18eadeb7d43e51fec4cbec339423f5bdbe90a6"
+  },
+  "bibliography": {
+    "filename": "source/P37_PUBLICATION_REFERENCES_V2.bib",
+    "bytes": 3927,
+    "sha256": "82283f58af7c7f847f1b387c50229251f88d5e3b073857b5b1e7b54fbaea59ec"
+  },
+  "source_archive": {
+    "filename": "release/HEXAGON_SOURCE.zip",
+    "bytes": 26869,
+    "sha256": "4ef4c8471d4ea5708a1e0b1dabb3d1e4cba970533325b4777d1c1c0845d4c24c"
+  },
+  "license_grant_issued": false,
+  "rights_index": "RIGHTS.json",
+  "public_identifiers_assigned": false,
+  "destination": "GitHub",
+  "stage": "Approved manuscript for packaging. No submission or release in this transaction.",
+  "historical_context": "Version history describes earlier preparation. Current author and artifact identities are recorded here."
+}

@@ -1,0 +1,615 @@
+{
+  "title": "Uniform Bounds for Divisor Sums of Differences of Powers and Fixed-Support Integers",
+  "version": "1.0.0-rc.2",
+  "contributor": "Edgar Espinoza",
+  "orcid": "0009-0003-9145-9019",
+  "disclosure": "Primarily AI-generated research and text. Project records credit Edgar Espinoza with research direction and coordination. Edgar Espinoza reports Claude and Fable under Anthropic and Astra and ChatGPT under OpenAI. Exact runtime identities remain unverified. OpenAI ChatGPT prepared this edition. AI roles performed extraction, review and adjudication. No independent human mathematical verification or formal certification of this manuscript. No claim of global priority.",
+  "classification": "Status applies only to the named statement with its stated premises. Historical and reported entries are outside the theorem list.",
+  "claims": [
+    {
+      "location": "§1",
+      "provenance": "Erdős 1971 p. 47, RC01",
+      "status": "historical_comparison",
+      "statement": "The uniform all-divisor interval estimate printed as Everest–Shparlinski (1.11) would imply the requested big-O.",
+      "basis": "Erdos, ES in the bibliography. Interval ending at n.",
+      "scope": "The passage from (1.6) on p. 42 remains unresolved here. No reliance or disproof.",
+      "entry": 1,
+      "depends_on": [
+        "Printed ES (1.11) only as a hypothetical comparison",
+        "positivity of the interval terms"
+      ],
+      "evidence_class": "historical comparison",
+      "previous_audit_rows": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "§7 and Appendix B",
+      "provenance": "P37.T1, QG01.A",
+      "status": "accepted",
+      "statement": "For every ε>0, F(n) ≪ε (log log n)^(exp(−γ)+ε) eventually. In particular F(n)=o(log log n).",
+      "basis": "Historical first project resolution. This edition also deduces it from stronger theorems.",
+      "scope": "No claim of worldwide priority. Appendix B invokes CT and FSW.",
+      "entry": 2,
+      "depends_on": [
+        "Corollary 6",
+        "alternative via Proposition 10"
+      ],
+      "evidence_class": "inherited and rederived",
+      "previous_audit_rows": [
+        "H4",
+        "B2"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "§4",
+      "provenance": "Cureton–Thorner v2, Theorem 1.1",
+      "status": "external_theorem",
+      "statement": "Every number field, every height, Re(s)>31/32, excluding the pole at 1.",
+      "basis": "AxiomProver proofs and formalisation reported externally.",
+      "scope": "No boundary-line or critical-line inference. No local kernel replay.",
+      "entry": 3,
+      "depends_on": [
+        "CT v2 Theorem 1.1, external"
+      ],
+      "evidence_class": "imported theorem",
+      "previous_audit_rows": [
+        "E1"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "§4, (4)",
+      "provenance": "Frei–Sofos–Widmer v2, Theorem 1.1",
+      "status": "external_theorem",
+      "statement": "For 0<δ≤1/2, a Dedekind strip gives the stated x>2 bound with class proportion multiplying the entire error.",
+      "basis": "Single classes summed over the union.",
+      "scope": "Only unramified primes. The absolute constant is effective. Width supplied separately.",
+      "entry": 4,
+      "depends_on": [
+        "FSW v2 Theorem 1.1, external",
+        "one zero-free width for each use"
+      ],
+      "evidence_class": "imported theorem",
+      "previous_audit_rows": [
+        "E2"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Theorem 1 and §6",
+      "provenance": "P37.TG.B.U, B.U.sharp",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "For any fixed finite nonempty S and all distinct coprime positive S-supported A,B, m=gcd over S of |νp(A)−νp(B)|, M=m/φ(m), both indices are O_S(M).",
+      "basis": "Prime-level splitting, complementary sieve and review cutoff max(5,log x/M). CT and FSW.",
+      "scope": "Either input may be 1. φ(1)=1. No zero difference. Review removed the proposal’s extra log(2M).",
+      "entry": 5,
+      "depends_on": [
+        "§3 Euler factors",
+        "CT and FSW",
+        "Proposition 5 for all-field route",
+        "§6 for restricted route",
+        "§8 for sharpness"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "D1",
+        "D2",
+        "D3",
+        "T1"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Theorem 1, restricted implication",
+      "provenance": "P37.TG.B.U",
+      "status": "conditional",
+      "statement": "Same bound with constant depending on S and δ.",
+      "basis": "Zδ for every field (5) at every prime ℓ outside S and 2, every nonzero residue vector, common 0<δ≤1/2.",
+      "scope": "The CT import supplies this. Composite fields do not follow from the restricted hypothesis alone.",
+      "entry": 6,
+      "depends_on": [
+        "one common width for (5)",
+        "FSW",
+        "Serre",
+        "Lemma 4",
+        "moving cutoff and valuation test"
+      ],
+      "evidence_class": "conditional alternative",
+      "previous_audit_rows": [
+        "E3",
+        "S2",
+        "L4",
+        "T1R"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Lemma 4, Proposition 5",
+      "provenance": "TG.B.U composite check, DUAL.B.T1",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "For H=log rad(AB), x≥(e+H)^2048, the union count is O(Mx/log²x + x^(1−1/64)).",
+      "basis": "All-field CT, FSW, Serre Proposition 6 and the displayed sieve weights.",
+      "scope": "Distinct primes in (x,2x]. The tail uses the stated lower cutoff.",
+      "entry": 7,
+      "depends_on": [
+        "Selberg weight inversion",
+        "CRT and Mertens for Lemma 4",
+        "all-field CT, FSW and Serre for Proposition 5",
+        "odd-level inclusion–exclusion"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "P5",
+        "P5T"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Corollary 6, §§7–8",
+      "provenance": "P37.TG.B.U1, U2–4",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "Uniformly bounded F(n), n≥2, and the indicated primitive two-exponent examples.",
+      "basis": "Theorem 1.",
+      "scope": "The unrestricted pair of exponents may have large gcd. F(2)=1.",
+      "entry": 8,
+      "depends_on": [
+        "Theorem 1",
+        "primitive valuation vectors"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "C6"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "§8",
+      "provenance": "B.U.sharp, A.L",
+      "status": "accepted",
+      "statement": "Order M is attained along a sequence for the difference. Moving support cannot be controlled by cardinality alone.",
+      "basis": "Fermat, Mertens, lcm and primorial constructions.",
+      "scope": "Only odd primes in the Mersenne lower product. No pointwise lower comparison.",
+      "entry": 9,
+      "depends_on": [
+        "Fermat",
+        "Mertens",
+        "Dirichlet and CRT for varying support",
+        "PNT for quantitative shifts"
+      ],
+      "evidence_class": "classical construction",
+      "previous_audit_rows": [
+        "SH1",
+        "SH2",
+        "SH3"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Theorem 2, §9",
+      "provenance": "P37.TG.A.DICH, A.G, A.D1–3, 04.F10",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "For fixed β≥2 and nonzero integral c, boundedness over n≥1 with β^n≠c is equivalent to multiplicative independence of β,|c|. Independent reciprocal tail O_{β,c}(1/log y).",
+      "basis": "For independence use cancellation, a nonzero minor and Theorem 1, with Proposition 5 for the tail. For dependence use Wiertelak, Theorem 2 (3.6), PS Theorem 6 for positivity, reciprocal partial summation and CRT. Per Main Theorem 1 is an alternative for positivity once natural density exists.",
+      "scope": "Include common factors, |c|=1 and negative shifts with even exponents. Fixed moduli only. Moree Theorem 1 is a comparison. No use of its stronger error.",
+      "entry": 10,
+      "depends_on": [
+        "Theorem 1",
+        "Proposition 5",
+        "valuation minor",
+        "Wi (3.6)",
+        "PS Theorem 6",
+        "Mertens",
+        "CRT"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "T2",
+        "D5",
+        "D6",
+        "D7",
+        "D8"
+      ],
+      "regression": "F1 source and density basis corrected"
+    },
+    {
+      "location": "§10.1",
+      "provenance": "P37.L6, MX01, DX01.B.NA",
+      "status": "accepted",
+      "statement": "No ordinary exponent maximizes F on any positive-modulus progression. Its supremum equals its limsup.",
+      "basis": "Lift modulo (2^n−3)^2, separate n=2. Compact extension additionally uses the tail.",
+      "scope": "Does not classify the maximizing profinite points.",
+      "entry": 11,
+      "depends_on": [
+        "Euler modulo the squared odd value for ordinary nonattainment",
+        "Theorem 2 tail for continuity only"
+      ],
+      "evidence_class": "elementary and analytic consequences",
+      "previous_audit_rows": [
+        "R1",
+        "R2"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Proposition 7 and Appendix E",
+      "provenance": "P37.MX01.1, EXT02.N18, DUAL.A.A8",
+      "status": "accepted_computation_replayed",
+      "statement": "One odd class forces F(n)>1.620468979990899425 at every permitted n.",
+      "basis": "126,612 prime powers and four further disjoint enumerations. Rational lower rounding.",
+      "scope": "No optimality. This edition checked the baseline witness and reran the four stated ranges.",
+      "entry": 12,
+      "depends_on": [
+        "data/crt.tsv",
+        "data/powers.tsv",
+        "four disjoint ranges in §10.2",
+        "Appendix E",
+        "exact floor arithmetic"
+      ],
+      "evidence_class": "certified finite lower bound",
+      "previous_audit_rows": [
+        "P7",
+        "S01"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Theorem 3, Lemma 8",
+      "provenance": "P37.DUAL.B.T1 (UCE02)",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "For R≥log 3, U≥1, u,v≥0 fixed and L=log(e+R), Q=max(1,U/L), the supremum of I_+^u I_-^v has order (LQ)^v for u≤v. Otherwise take max{L^u Q^((u+v)/3), L^((u+v)/2) Q^(u/3+7v/12), (LQ)^v}.",
+      "basis": "One pair with log rad(AB)≤R and M≤U. CT, FSW, quadratic conductor, Brun–Titchmarsh and CRT.",
+      "scope": "Both signs share the same pair. The middle term uses the class of 2. No leading constants.",
+      "entry": 13,
+      "depends_on": [
+        "§5.1 degree and conductor",
+        "all-field CT and FSW",
+        "Lemma 8",
+        "Proposition 5",
+        "Brun–Titchmarsh",
+        "CRT, PNT and Mertens"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "T3",
+        "J1",
+        "J2",
+        "J3",
+        "L8"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Proposition 9, Appendix A",
+      "provenance": "P37.DUAL.A.C",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "For each fixed support d_t^± log M − log I_± lies between c_S J/P−C_S and C_S J/P+C_S. The sharp sum exponent is 1/3.",
+      "basis": "Sector table and definitions in §11, including P=2^(t+1) for the sum and P=1 for the difference.",
+      "scope": "The loss for the difference relative to M includes the dyadic contribution.",
+      "entry": 14,
+      "depends_on": [
+        "Lemma 8",
+        "Proposition 5",
+        "§5.1 and full counting",
+        "Brun–Titchmarsh",
+        "pair sieve (10)"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "P9",
+        "J4",
+        "A1",
+        "A2"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Proposition 10, Appendix B",
+      "provenance": "P37.TG.A.CM1c",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "At fixed A₀>0 the reciprocal sum of passes to (log q)^A₀ is (α_i/A₀)log log log x+O_A₀(1), uniformly in the row.",
+      "basis": "All mixed prime powers, CT and FSW, parity correlation corrected in review.",
+      "scope": "One n is held throughout each sum. The populations are necessary tests, not actual prime divisors.",
+      "entry": 15,
+      "depends_on": [
+        "mixed-level degrees",
+        "two coupled characters",
+        "all-field CT and FSW",
+        "Bonferroni",
+        "Mertens"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "P10",
+        "B2"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Proposition 11, Appendix C",
+      "provenance": "P37.DUAL.A.E1",
+      "status": "accepted_deduction_from_external_theorems",
+      "statement": "For fixed k and integer affine maps with arguments ≥2 on the window, the dual W1 discrepancy is O_k((log H₁)^−2), for logs and indices.",
+      "basis": "Uniform tail, common Haar parameter, prime counts and conditional smoothing.",
+      "scope": "Slopes may move, coincide or vanish. No independence of the coordinates.",
+      "entry": 16,
+      "depends_on": [
+        "§10.1 continuity",
+        "Theorem 2 tail",
+        "pair bound (10)",
+        "§5.3 sieve with additional cyclotomic field",
+        "CRT and periodic smoothing"
+      ],
+      "evidence_class": "unconditional deduction on cited theorems",
+      "previous_audit_rows": [
+        "P11",
+        "C1",
+        "C2"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Appendix D",
+      "provenance": "TG.B.FFU, MLS.FF.T1",
+      "status": "accepted",
+      "statement": "Root count ≤D floor(sqrt((Q−1)gcd(a,b,Q−1))). For coprime positive exponents the reciprocal divisor sum is ≤(1−q^(−1/2))^(−2D).",
+      "basis": "The direct lattice proof covers all h. Kelley Lemma 4.1 supplies a comparison only for h<L with n=L/h. For h=L the vector (L,0) suffices.",
+      "scope": "Nonzero coprime multiplicatively independent polynomials. The uniform divisor bound also needs coprime positive exponents. Count distinct factors. No integer transfer.",
+      "entry": 17,
+      "depends_on": [
+        "lattice index and box count",
+        "polynomial independence",
+        "finite-field root count",
+        "Euler products"
+      ],
+      "evidence_class": "direct proof",
+      "previous_audit_rows": [
+        "FF1",
+        "FF2"
+      ],
+      "regression": "F2 endpoint and attribution corrected"
+    },
+    {
+      "location": "Numerical supplement",
+      "provenance": "P37.DX01.B.L, B.U0/U1",
+      "status": "reported_earlier_computation",
+      "statement": "Earlier accepted interval 1.623396777387435500 < M_* ≤ 3.643166376272.",
+      "basis": "Prior enumerations and explicit schedules. CT and BMOR for the upper calculation.",
+      "scope": "Accepted on recorded inputs. The larger counts and analytic schedules were not fully rerun here. Outside manuscript theorems.",
+      "entry": 18,
+      "depends_on": [
+        "prior enumerations and strip schedules only"
+      ],
+      "evidence_class": "inherited computation",
+      "previous_audit_rows": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Numerical supplement",
+      "provenance": "P37.DX01.B.E0/E1",
+      "status": "accepted_only_on_expanded_basis",
+      "statement": "M_* ≤ 1.868137945862482 with the additional all-field critical-line import.",
+      "basis": "External formal theorem record, or CL(E) separately conditional, with the earlier head and explicit schedules.",
+      "scope": "No sub-two inference from CT alone. No Lean replay or new formal claim.",
+      "entry": 19,
+      "depends_on": [
+        "additional all-field critical-line premise and prior schedules"
+      ],
+      "evidence_class": "inherited on expanded basis",
+      "previous_audit_rows": [
+        "S05",
+        "S07"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Numerical supplement",
+      "provenance": "W2G.A.G-1, G-2, G-3.strip, G-3.K",
+      "status": "conditional",
+      "statement": "Later lower floor 1.623530714629231390 and upper ceilings 3.640896703497 or 1.866974106115 under distinct premises.",
+      "basis": "Respective compatible prior scans, corrected finite heads and inherited tail schedules. The smaller ceiling needs the critical line.",
+      "scope": "Aggregate lower arithmetic and short windows checked. Conditional ledger status preserved.",
+      "entry": 20,
+      "depends_on": [
+        "replacement hypotheses in numerical supplement",
+        "separate critical-line requirement for smaller ceiling"
+      ],
+      "evidence_class": "conditional historical records",
+      "previous_audit_rows": [
+        "S02",
+        "S03",
+        "S05"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Excluded",
+      "provenance": "MLS.T6, B0′, MLS.T4",
+      "status": "excluded",
+      "statement": "The paper uses no MLS numerical constants.",
+      "basis": "The selected Route B repair permits sieve support through x^(1/16) in the corrected argument. T4 dependency discharged in the later clearance.",
+      "scope": "Neither the uncorrected range transfer nor an independent claim to that theorem is used.",
+      "entry": 21,
+      "depends_on": [],
+      "evidence_class": "excluded",
+      "previous_audit_rows": [
+        "T1",
+        "P5",
+        "P10",
+        "S04"
+      ],
+      "regression": "Statement, scope and status retained"
+    },
+    {
+      "location": "Excluded",
+      "provenance": "UCE02 B.P2 survives only as an isolated Gram statement. P37.TG.B.U.line is a repair only (ACCEPT_CORRECTED). The universal line assertion is refuted. The line-or-plane comparison has no proof edge to B.U.",
+      "status": "excluded",
+      "statement": "No signed-path contraction, unrestricted line claim or unsupported supply estimate is invoked.",
+      "basis": "For primes q not dividing 6 and ℓ dividing q−1, H=⟨2,3⟩ inside the multiplicative group. The quotient by the reduced relation lattice is H/H^ℓ of size gcd(ℓ,|H|). A line occurs exactly for ℓ dividing |H|. Otherwise the image is the plane.",
+      "scope": "Exclusion applies to the failed literal, unsupported transfers and use as a premise. The corrected elementary comparison is retained only for provenance.",
+      "correction_history": [
+        "Producer §4.1, line 113 proposed a line for every ambient level. The extraction separated that assertion from the valuation proof.",
+        "D16. At q=431, ℓ=5, the two bases have order 43. The vector (13,−1) is a hit, yet both coordinate multiples of 43 are relations spanning the plane modulo 5.",
+        "D17. At q=5, (1,−1) and (3,−1) agree modulo 2. Their values 4 and 1 are squares. Only 1 passes the full 2-primary test.",
+        "Generation B review §4, final adjudication 17 and relation 12. Discard universal labels. The cyclic quotient gives the corrected criterion. V218 placed the repair, retained in the V241-selected graph. No separate principal credit.",
+        "Theorem 1 uses ambient powers of a nonzero rational valuation vector and a moving cutoff. Proposition 10 separately treats mixed prime powers and character correlation. Neither version of the line assertion is an input."
+      ],
+      "entry": 22,
+      "depends_on": [],
+      "evidence_class": "excluded with corrected comparison",
+      "previous_audit_rows": [
+        "D4",
+        "T1",
+        "J1",
+        "J2",
+        "X2"
+      ],
+      "regression": "F3 provenance corrected"
+    },
+    {
+      "location": "§12",
+      "provenance": "Research questions",
+      "status": "open",
+      "statement": "Exact suprema, classification of profinite maximizers and leading constants.",
+      "basis": "Unresolved questions.",
+      "scope": "Ordinary nonattainment has a proof.",
+      "entry": 23,
+      "depends_on": [],
+      "evidence_class": "open",
+      "previous_audit_rows": [
+        "X2",
+        "R1",
+        "R2"
+      ],
+      "regression": "Statement, scope and status retained"
+    }
+  ],
+  "edition": "P37 V2, approved rendering, private clearance",
+  "publication_authorized": false,
+  "contributor_status": "Edgar Espinoza confirmed his contribution and approved this manuscript.",
+  "predecessor": {
+    "filename": "P37_PUBLICATION_CLAIM_AND_ATTRIBUTION_REGISTER_V1.json",
+    "sha256": "55fe9fb1ebf882e54976299094c7d318cb6725c662a789c0ef5d6d7c0cde012a"
+  },
+  "numbered_results": [
+    {
+      "result": 1,
+      "kind": "thm",
+      "lines": [
+        144,
+        151
+      ],
+      "raw_tex_sha256": "27746754e2e1020aced5e1ea76b2e473292372ed109c325bb045ac852dc5cde3",
+      "unchanged": true
+    },
+    {
+      "result": 2,
+      "kind": "thm",
+      "lines": [
+        153,
+        162
+      ],
+      "raw_tex_sha256": "019da9d8cf4e3691d7523303aac8e6def24462e629cc2a1e6ba07bcc97c4bbe5",
+      "unchanged": true
+    },
+    {
+      "result": 3,
+      "kind": "thm",
+      "lines": [
+        174,
+        187
+      ],
+      "raw_tex_sha256": "bff2f48cf0f24ec5608e7c889eee3a2e08f2c755db704c234e94321bd6d58edf",
+      "unchanged": true
+    },
+    {
+      "result": 4,
+      "kind": "lem",
+      "lines": [
+        331,
+        340
+      ],
+      "raw_tex_sha256": "5c8fd34a3ebe98a10fea9928c69896b93544adc79cfbd23c42173d2ea5ced7f2",
+      "unchanged": true
+    },
+    {
+      "result": 5,
+      "kind": "prop",
+      "lines": [
+        367,
+        374
+      ],
+      "raw_tex_sha256": "4267899aeec8d48e16c36056c87e537a16a95ca35c7cb00ba918c9b8682f550b",
+      "unchanged": true
+    },
+    {
+      "result": 6,
+      "kind": "cor",
+      "lines": [
+        460,
+        466
+      ],
+      "raw_tex_sha256": "08e1a0192af506abaa605553057a6ece899e4049e086bda06dce54882c91e89e",
+      "unchanged": true
+    },
+    {
+      "result": 7,
+      "kind": "prop",
+      "lines": [
+        635,
+        638
+      ],
+      "raw_tex_sha256": "0cfe2cecd42eefe7915412d256725b09e0a875fc73e62ce09b208c6efe200bdc",
+      "unchanged": true
+    },
+    {
+      "result": 8,
+      "kind": "lem",
+      "lines": [
+        715,
+        721
+      ],
+      "raw_tex_sha256": "53c6852493c671fa4bc91681dd10bca8402f251f39ddd5928029b8c2b0a730a9",
+      "unchanged": true
+    },
+    {
+      "result": 9,
+      "kind": "prop",
+      "lines": [
+        836,
+        849
+      ],
+      "raw_tex_sha256": "5585e0fed7f01e7552e1ab1db6f9e2d26900eb23c1394e1f1517d48ebdea4727",
+      "unchanged": true
+    },
+    {
+      "result": 10,
+      "kind": "prop",
+      "lines": [
+        1025,
+        1031
+      ],
+      "raw_tex_sha256": "7669ed8eaba4601c8548a70258466f3757b8d27442dcdfff41655fbaa0d7a591",
+      "unchanged": true
+    },
+    {
+      "result": 11,
+      "kind": "prop",
+      "lines": [
+        1114,
+        1127
+      ],
+      "raw_tex_sha256": "165ceb7b4ed59bf391db9a727c0a5706a8c92df8630dbf8882da2d8064166cf2",
+      "unchanged": true
+    }
+  ],
+  "interpretation": "One-based numbering preserved. Original status is retained for every record. Each depends_on list identifies ingredients for the stated use, without importing neighboring comparisons. A historical or excluded row supplies no premise to a new theorem."
+}

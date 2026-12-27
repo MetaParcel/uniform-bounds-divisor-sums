@@ -1,0 +1,75 @@
+{
+  "scope": "Intended terms only. No license issued.",
+  "classes": {
+    "paper": {
+      "intended": "CC-BY-4.0",
+      "limit": "Controlled expression only. Embedded fonts retain GUST and SIL OFL terms."
+    },
+    "software": {
+      "intended": "MIT",
+      "limit": "Controlled original code only. External tools and libraries excluded."
+    },
+    "text": {
+      "intended": "CC-BY-4.0",
+      "limit": "Controlled prose and notes only. Retain third-party notices."
+    },
+    "bibliography": {
+      "intended": null,
+      "limit": "Factual citations and pointers. Only controlled expressive notes fall in the text scope."
+    },
+    "data": {
+      "intended": "CC-BY-4.0",
+      "limit": "Eligible controlled compilation or notes only. No claim on numerical facts."
+    },
+    "metadata": {
+      "intended": null,
+      "limit": "No separate claim on routine fields. Reused abstract and original notes follow the paper and text scopes."
+    },
+    "control": {
+      "intended": null,
+      "limit": "Integrity and structural records. Terms follow constituent files."
+    }
+  },
+  "paths": {
+    "CHANGELOG.md": "text",
+    "CITATION.cff": "metadata",
+    "EDITION.json": "metadata",
+    "J3_P37_CORRECTED_CLAIM_REGISTER_V1.json": "text",
+    "README.md": "text",
+    "RIGHTS.json": "control",
+    "RIGHTS.md": "text",
+    "SHA256SUMS": "control",
+    "START_HERE.md": "text",
+    "data/crt.tsv": "data",
+    "data/powers.tsv": "data",
+    "docs/Numerical-supplement.md": "text",
+    "docs/Provenance.md": "text",
+    "release/HEXAGON_SOURCE.zip": "control",
+    "release/hexagon.json": "metadata",
+    "release/release.json": "metadata",
+    "release/zenodo-metadata.json": "metadata",
+    "results/base.json": "data",
+    "results/check.json": "data",
+    "results/extension.tsv": "data",
+    "results/later-sample.tsv": "data",
+    "results/pairs.tsv": "data",
+    "results/upper.tsv": "data",
+    "scripts/base.py": "software",
+    "scripts/build.sh": "software",
+    "scripts/check.py": "software",
+    "scripts/extend.cpp": "software",
+    "scripts/later.cpp": "software",
+    "scripts/pairs.cpp": "software",
+    "scripts/replay.sh": "software",
+    "scripts/sample.py": "software",
+    "source/P37_HEXAGON_MANUSCRIPT_V2.pdf": "paper",
+    "source/P37_HEXAGON_MANUSCRIPT_V2.tex": "paper",
+    "source/P37_PUBLICATION_REFERENCES_V2.bib": "bibliography"
+  },
+  "archive_members": {
+    "release/HEXAGON_SOURCE.zip": {
+      "P37_HEXAGON_MANUSCRIPT_V2.tex": "paper",
+      "P37_PUBLICATION_REFERENCES_V2.bib": "bibliography"
+    }
+  }
+}
